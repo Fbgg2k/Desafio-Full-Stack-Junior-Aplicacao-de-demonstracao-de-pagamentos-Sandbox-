@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PaymentForm from "../components/PaymentForm";
+import QRCodeDisplay from "../components/QRCodeDisplay";
 import type { Payment } from "../services/api";
 
 export default function NewPaymentPage() {
@@ -15,11 +16,13 @@ export default function NewPaymentPage() {
         <p>Status: {result.status}</p>
         {result.gatewayPaymentId && <p>ID externo: {result.gatewayPaymentId}</p>}
         {result.simulated && <p style={{ color: "#b7791f" }}>Resultado simulado (Sandbox).</p>}
-        {result.gatewayResponse?.pix_code || result.gatewayResponse?.pixCode ? (
-          <pre style={{ background: "#f7fafc", padding: 12, overflow: "auto" }}>
+        <QRCodeDisplay payment={result} />
+        <details style={{ marginTop: 12 }}>
+          <summary style={{ cursor: "pointer", color: "#2b6cb0" }}>Resposta técnica (JSON)</summary>
+          <pre style={{ background: "#f7fafc", padding: 12, overflow: "auto", marginTop: 8 }}>
             {JSON.stringify(result.gatewayResponse, null, 2)}
           </pre>
-        ) : null}
+        </details>
         <button onClick={() => navigate(`/payments/${result.id}`)}>Ver detalhes</button>
       </main>
     );

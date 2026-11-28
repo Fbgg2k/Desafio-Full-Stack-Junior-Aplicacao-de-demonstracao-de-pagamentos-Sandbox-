@@ -62,9 +62,21 @@ export default function PaymentForm({ onSuccess }: { onSuccess: (p: Payment) => 
           <option value="boleto">Boleto</option>
         </select>
       </label>
-      {error && <p style={{ color: "#c53030" }}>{error}</p>}
-      <button type="submit" disabled={loading}>
-        {loading ? "Processando..." : "Criar pagamento"}
+      {error && <p style={{ color: "#c53030", fontWeight: 500 }}>{error}</p>}
+      <button
+        type="submit"
+        disabled={loading}
+        style={{
+          background: loading ? "#a0aec0" : "#2b6cb0",
+          color: "#fff",
+          border: "none",
+          padding: "10px 16px",
+          borderRadius: 6,
+          cursor: loading ? "not-allowed" : "pointer",
+          fontWeight: 600,
+        }}
+      >
+        {loading ? "Processando pagamento..." : "Criar pagamento"}
       </button>
     </form>
   );

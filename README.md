@@ -14,7 +14,8 @@ Demonstrar, de ponta a ponta, o fluxo de criação e consulta de pagamentos inte
 - Formulário para iniciar uma transação (nome, e-mail, descrição, valor, método).
 - Criação de pagamento via API própria, que chama o gateway Sandbox.
 - Persistência local da solicitação e da resposta recebida.
-- Tela de detalhes com ID interno, ID externo, valor, método, status, data e resposta técnica.
+- Tela de detalhes com ID interno, ID externo, valor, método, status, data, QR Code PIX e resposta técnica.
+- Exibição visual do QR Code PIX (imagem base64 retornada pelo gateway) e código copiável.
 - Histórico de pagamentos ordenado do mais recente ao mais antigo.
 - Consulta/atualização de status via endpoint `refresh` (quando suportado).
 - Tratamento de erros e feedback visual (sucesso, pendente, recusado/falha, sem resultados, erro de conexão).

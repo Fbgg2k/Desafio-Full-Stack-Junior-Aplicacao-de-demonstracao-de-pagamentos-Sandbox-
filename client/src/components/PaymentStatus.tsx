@@ -19,6 +19,7 @@ const colors: Record<string, string> = {
 };
 
 export default function PaymentStatus({ status }: { status: string }) {
+  const isPending = status === "PENDING";
   return (
     <span
       style={{
@@ -29,9 +30,16 @@ export default function PaymentStatus({ status }: { status: string }) {
         background: colors[status] ?? "#718096",
         fontSize: 12,
         fontWeight: 600,
+        animation: isPending ? "pulse 1.5s ease-in-out infinite" : "none",
       }}
     >
       {labels[status] ?? status}
+      <style>{`
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.6; }
+        }
+      `}</style>
     </span>
   );
 }

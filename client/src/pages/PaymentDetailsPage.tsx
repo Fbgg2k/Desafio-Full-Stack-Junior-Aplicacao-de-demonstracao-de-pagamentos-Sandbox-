@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { getPayment, refreshPayment } from "../services/api";
 import type { Payment } from "../services/api";
 import PaymentStatus from "../components/PaymentStatus";
+import QRCodeDisplay from "../components/QRCodeDisplay";
 
 export default function PaymentDetailsPage() {
   const { id } = useParams();
@@ -58,6 +59,7 @@ export default function PaymentDetailsPage() {
       <p><strong>Status:</strong> <PaymentStatus status={payment.status} /></p>
       <p><strong>Criado em:</strong> {new Date(payment.createdAt).toLocaleString("pt-BR")}</p>
       {payment.simulated && <p style={{ color: "#b7791f" }}>Resultado simulado (Sandbox).</p>}
+      <QRCodeDisplay payment={payment} />
       {payment.gatewayResponse && (
         <pre style={{ background: "#f7fafc", padding: 12, overflow: "auto" }}>
           {JSON.stringify(payment.gatewayResponse, null, 2)}
