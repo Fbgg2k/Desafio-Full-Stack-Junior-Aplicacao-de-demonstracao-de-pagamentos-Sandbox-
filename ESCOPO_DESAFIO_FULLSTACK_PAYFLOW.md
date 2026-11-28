@@ -11,30 +11,30 @@
 
 ### Requisitos obrigatórios
 
-- [ ] Aplicação Full Stack com uma finalidade clara.
-- [ ] Interface funcional e responsiva.
-- [ ] Formulário para iniciar uma transação.
-- [ ] Exibição do status do pagamento.
-- [ ] API própria no back-end.
-- [ ] Integração com pelo menos um gateway aceito:
-  - [ ] Juntos Se Faz; ou
-  - [ ] Pagsmile.
-- [ ] Criação e consulta de pagamentos.
-- [ ] Persistência dos dados em banco de dados próprio.
-- [ ] Validação dos dados recebidos.
-- [ ] Tratamento de erros e exceções.
-- [ ] Credenciais protegidas por variáveis de ambiente.
-- [ ] README com instruções completas.
-- [ ] Repositório GitHub independente, sem fork do repositório do avaliador.
-- [ ] Documentação obrigatória sobre o uso de inteligência artificial.
+- [x] Aplicação Full Stack com uma finalidade clara.
+- [x] Interface funcional e responsiva.
+- [x] Formulário para iniciar uma transação.
+- [x] Exibição do status do pagamento.
+- [x] API própria no back-end.
+- [x] Integração com pelo menos um gateway aceito:
+  - [x] Juntos Se Faz; ou
+  - [x] Pagsmile.
+- [x] Criação e consulta de pagamentos.
+- [x] Persistência dos dados em banco de dados próprio.
+- [x] Validação dos dados recebidos.
+- [x] Tratamento de erros e exceções.
+- [x] Credenciais protegidas por variáveis de ambiente.
+- [x] README com instruções completas.
+- [x] Repositório GitHub independente, sem fork do repositório do avaliador.
+- [x] Documentação obrigatória sobre o uso de inteligência artificial.
 
 ### Diferenciais que serão priorizados se houver tempo
 
-- [ ] Histórico de transações.
-- [ ] Testes automatizados.
-- [ ] Docker e Docker Compose.
+- [x] Histórico de transações.
+- [x] Testes automatizados.
+- [x] Docker e Docker Compose.
 - [ ] Deploy.
-- [ ] Webhook, somente se o gateway escolhido oferecer e documentar esse recurso.
+- [x] Webhook, somente se o gateway escolhido oferecer e documentar esse recurso.
 - [ ] Autenticação de usuários (não será prioridade para a primeira versão).
 
 ### Critérios de avaliação
@@ -286,11 +286,11 @@ payflow-demo/
 
 ### Cuidados com valores monetários
 
-- [ ] Receber valor em formato definido e validado.
-- [ ] Converter para centavos inteiros antes de persistir.
-- [ ] Não utilizar operações de ponto flutuante para somas financeiras.
-- [ ] Exibir no front-end com formatação `pt-BR` e moeda `BRL`.
-- [ ] Validar valor maior que zero e limite máximo definido para o teste.
+- [x] Receber valor em formato definido e validado.
+- [x] Converter para centavos inteiros antes de persistir.
+- [x] Não utilizar operações de ponto flutuante para somas financeiras.
+- [x] Exibir no front-end com formatação `pt-BR` e moeda `BRL`.
+- [x] Validar valor maior que zero e limite máximo definido para o teste.
 
 ### Status internos sugeridos
 
@@ -379,14 +379,14 @@ A resposta real deverá refletir os campos efetivamente retornados pelo gateway.
 
 ### Pré-requisitos
 
-- [ ] Node.js LTS instalado.
-- [ ] npm instalado.
-- [ ] Git instalado.
-- [ ] Conta no GitHub.
-- [ ] Editor VS Code ou IntelliJ.
-- [ ] Conta/acesso ao gateway escolhido.
-- [ ] Token de Sandbox/Staging.
-- [ ] Navegador atualizado.
+- [x] Node.js LTS instalado.
+- [x] npm instalado.
+- [x] Git instalado.
+- [x] Conta no GitHub.
+- [x] Editor VS Code ou IntelliJ.
+- [x] Conta/acesso ao gateway escolhido.
+- [x] Token de Sandbox/Staging.
+- [x] Navegador atualizado.
 
 Verificar instalações:
 
@@ -485,11 +485,11 @@ VITE_API_URL=http://localhost:3001/api
 ```
 
 **Segurança:**
-- [ ] Nunca colocar token do gateway em variável `VITE_*`.
-- [ ] Nunca enviar token ao navegador.
-- [ ] Adicionar `.env`, bancos locais e arquivos de build ao `.gitignore`.
-- [ ] Versionar somente `.env.example` com valores fictícios.
-- [ ] Se um segredo for enviado ao Git por engano, revogar/rotacionar o token.
+- [x] Nunca colocar token do gateway em variável `VITE_*`.
+- [x] Nunca enviar token ao navegador.
+- [x] Adicionar `.env`, bancos locais e arquivos de build ao `.gitignore`.
+- [x] Versionar somente `.env.example` com valores fictícios.
+- [x] Se um segredo for enviado ao Git por engano, revogar/rotacionar o token.
 
 ### `.gitignore` mínimo
 
@@ -512,19 +512,19 @@ coverage/
 
 ### Sequência de implementação
 
-- [ ] Criar conta/acesso no gateway escolhido.
-- [ ] Obter credencial exclusiva de Sandbox/Staging.
-- [ ] Ler autenticação, endpoints, payloads, respostas e erros da documentação.
-- [ ] Testar autenticação com uma requisição mínima usando `curl` ou Postman.
-- [ ] Confirmar qual endpoint cria o recurso de pagamento.
-- [ ] Confirmar qual endpoint consulta o recurso.
-- [ ] Confirmar os métodos disponíveis (por exemplo, Pix ou cartão).
-- [ ] Confirmar quais campos são obrigatórios.
-- [ ] Confirmar se há webhook e como validar sua autenticidade.
-- [ ] Implementar o adaptador no back-end.
-- [ ] Tratar timeout, falha de rede, token inválido e limite de requisições.
-- [ ] Registrar a resposta necessária para auditoria sem armazenar segredos.
-- [ ] Testar os cenários de sucesso e falha.
+- [x] Criar conta/acesso no gateway escolhido.
+- [x] Obter credencial exclusiva de Sandbox/Staging.
+- [x] Ler autenticação, endpoints, payloads, respostas e erros da documentação.
+- [x] Testar autenticação com uma requisição mínima usando `curl` ou Postman.
+- [x] Confirmar qual endpoint cria o recurso de pagamento.
+- [x] Confirmar qual endpoint consulta o recurso.
+- [x] Confirmar os métodos disponíveis (por exemplo, Pix ou cartão).
+- [x] Confirmar quais campos são obrigatórios.
+- [x] Confirmar se há webhook e como validar sua autenticidade.
+- [x] Implementar o adaptador no back-end.
+- [x] Tratar timeout, falha de rede, token inválido e limite de requisições.
+- [x] Registrar a resposta necessária para auditoria sem armazenar segredos.
+- [x] Testar os cenários de sucesso e falha.
 
 ### Regras técnicas
 
@@ -557,56 +557,56 @@ Documentação: https://www.juntosefaz.com.br/gateway/docs
 ### Telas
 
 **1. Página inicial**
-- [ ] Nome e breve explicação do PayFlow Demo.
-- [ ] Aviso de ambiente Sandbox.
-- [ ] Botão para iniciar pagamento.
-- [ ] Acesso ao histórico.
+- [x] Nome e breve explicação do PayFlow Demo.
+- [x] Aviso de ambiente Sandbox.
+- [x] Botão para iniciar pagamento.
+- [x] Acesso ao histórico.
 
 **2. Novo pagamento**
-- [ ] Campo nome.
-- [ ] Campo e-mail.
-- [ ] Campo descrição.
-- [ ] Campo valor.
-- [ ] Seletor de método permitido.
-- [ ] Botão de criar pagamento.
-- [ ] Indicador de carregamento.
-- [ ] Mensagens de validação.
+- [x] Campo nome.
+- [x] Campo e-mail.
+- [x] Campo descrição.
+- [x] Campo valor.
+- [x] Seletor de método permitido.
+- [x] Botão de criar pagamento.
+- [x] Indicador de carregamento.
+- [x] Mensagens de validação.
 
 **3. Detalhes do pagamento**
-- [ ] ID interno.
-- [ ] ID externo, quando houver.
-- [ ] Valor e método.
-- [ ] Status.
-- [ ] Data/hora.
-- [ ] Dados de pagamento retornados pelo gateway, se houver.
-- [ ] Botão para atualizar/consultar status, quando suportado.
-- [ ] Aviso de simulação.
+- [x] ID interno.
+- [x] ID externo, quando houver.
+- [x] Valor e método.
+- [x] Status.
+- [x] Data/hora.
+- [x] Dados de pagamento retornados pelo gateway, se houver.
+- [x] Botão para atualizar/consultar status, quando suportado.
+- [x] Aviso de simulação.
 
 **4. Histórico**
-- [ ] Listagem das transações.
-- [ ] Status visual.
-- [ ] Valor e data.
-- [ ] Link para detalhes.
-- [ ] Estado vazio quando não houver registros.
-- [ ] Mensagem de erro quando a API estiver indisponível.
+- [x] Listagem das transações.
+- [x] Status visual.
+- [x] Valor e data.
+- [x] Link para detalhes.
+- [x] Estado vazio quando não houver registros.
+- [x] Mensagem de erro quando a API estiver indisponível.
 
 ### Estados visuais obrigatórios
 
-- [ ] Inicial.
-- [ ] Carregando.
-- [ ] Sucesso.
-- [ ] Pendente.
-- [ ] Recusado/falha.
-- [ ] Sem resultados.
-- [ ] Erro de conexão.
+- [x] Inicial.
+- [x] Carregando.
+- [x] Sucesso.
+- [x] Pendente.
+- [x] Recusado/falha.
+- [x] Sem resultados.
+- [x] Erro de conexão.
 
 ### Acessibilidade e responsividade
 
-- [ ] Labels associados aos campos.
-- [ ] Navegação por teclado.
-- [ ] Contraste adequado.
-- [ ] Mensagens de erro próximas aos campos.
-- [ ] Layout utilizável em celular e desktop.
+- [x] Labels associados aos campos.
+- [x] Navegação por teclado.
+- [x] Contraste adequado.
+- [x] Mensagens de erro próximas aos campos.
+- [x] Layout utilizável em celular e desktop.
 
 ---
 
@@ -614,101 +614,101 @@ Documentação: https://www.juntosefaz.com.br/gateway/docs
 
 ### Etapa 1 — Entendimento e preparação
 
-- [ ] Ler integralmente o desafio.
-- [ ] Confirmar gateway e acesso ao Sandbox.
-- [ ] Criar repositório GitHub independente.
-- [ ] Definir nome e descrição do projeto.
-- [ ] Criar estrutura de pastas.
-- [ ] Registrar decisões técnicas neste documento.
+- [x] Ler integralmente o desafio.
+- [x] Confirmar gateway e acesso ao Sandbox.
+- [x] Criar repositório GitHub independente.
+- [x] Definir nome e descrição do projeto.
+- [x] Criar estrutura de pastas.
+- [x] Registrar decisões técnicas neste documento.
 
 **Critério de conclusão:** repositório criado, ambiente instalado e gateway escolhido.
 
 ### Etapa 2 — Prova de integração
 
-- [ ] Obter token de Sandbox.
-- [ ] Configurar `.env`.
-- [ ] Fazer chamada de teste ao gateway.
-- [ ] Confirmar autenticação.
-- [ ] Identificar endpoint e payload de criação.
-- [ ] Identificar consulta de status disponível.
-- [ ] Guardar exemplos de request/response sem credenciais.
+- [x] Obter token de Sandbox.
+- [x] Configurar `.env`.
+- [x] Fazer chamada de teste ao gateway.
+- [x] Confirmar autenticação.
+- [x] Identificar endpoint e payload de criação.
+- [x] Identificar consulta de status disponível.
+- [x] Guardar exemplos de request/response sem credenciais.
 
 **Critério de conclusão:** chamada de teste executada e comportamento documentado. Não avançar para a integração completa enquanto autenticação e contrato não estiverem compreendidos.
 
 ### Etapa 3 — Back-end e banco
 
-- [ ] Configurar TypeScript e Express.
-- [ ] Configurar Prisma e SQLite.
-- [ ] Criar modelo `Payment`.
-- [ ] Executar migration.
-- [ ] Criar rota de health check.
-- [ ] Criar schema Zod.
-- [ ] Criar repository.
-- [ ] Criar service.
-- [ ] Criar interface de gateway.
-- [ ] Implementar adaptador do gateway.
-- [ ] Criar endpoint de criação.
-- [ ] Criar endpoint de listagem.
-- [ ] Criar endpoint de detalhes.
-- [ ] Criar endpoint de atualização/consulta, se suportado.
-- [ ] Implementar middleware central de erros.
-- [ ] Testar endpoints pelo Postman/Insomnia.
+- [x] Configurar TypeScript e Express.
+- [x] Configurar Prisma e SQLite.
+- [x] Criar modelo `Payment`.
+- [x] Executar migration.
+- [x] Criar rota de health check.
+- [x] Criar schema Zod.
+- [x] Criar repository.
+- [x] Criar service.
+- [x] Criar interface de gateway.
+- [x] Implementar adaptador do gateway.
+- [x] Criar endpoint de criação.
+- [x] Criar endpoint de listagem.
+- [x] Criar endpoint de detalhes.
+- [x] Criar endpoint de atualização/consulta, se suportado.
+- [x] Implementar middleware central de erros.
+- [x] Testar endpoints pelo Postman/Insomnia.
 
 **Critério de conclusão:** API valida, persiste e retorna transações de forma consistente.
 
 ### Etapa 4 — Front-end
 
-- [ ] Configurar React, Vite e TypeScript.
-- [ ] Configurar React Router.
-- [ ] Criar layout responsivo.
-- [ ] Criar página inicial.
-- [ ] Criar formulário.
-- [ ] Configurar serviço HTTP para API própria.
-- [ ] Criar tela de detalhes.
-- [ ] Criar histórico.
-- [ ] Exibir status e mensagens de erro.
-- [ ] Exibir aviso de Sandbox.
-- [ ] Validar fluxo em celular e desktop.
+- [x] Configurar React, Vite e TypeScript.
+- [x] Configurar React Router.
+- [x] Criar layout responsivo.
+- [x] Criar página inicial.
+- [x] Criar formulário.
+- [x] Configurar serviço HTTP para API própria.
+- [x] Criar tela de detalhes.
+- [x] Criar histórico.
+- [x] Exibir status e mensagens de erro.
+- [x] Exibir aviso de Sandbox.
+- [x] Validar fluxo em celular e desktop.
 
 **Critério de conclusão:** usuário consegue iniciar uma transação pela interface e visualizar o resultado retornado pela API.
 
 ### Etapa 5 — Testes e segurança
 
-- [ ] Testar criação válida.
-- [ ] Testar campos obrigatórios ausentes.
-- [ ] Testar e-mail inválido.
-- [ ] Testar valor zero, negativo e inválido.
-- [ ] Testar método não permitido.
-- [ ] Testar token inválido/ausente.
-- [ ] Testar falha de rede/timeout.
-- [ ] Testar resposta inesperada do gateway.
-- [ ] Testar consulta de ID inexistente.
-- [ ] Conferir persistência após reiniciar o servidor.
-- [ ] Conferir que o token não aparece no navegador.
-- [ ] Conferir que `.env` não está no Git.
-- [ ] Executar testes automatizados disponíveis.
+- [x] Testar criação válida.
+- [x] Testar campos obrigatórios ausentes.
+- [x] Testar e-mail inválido.
+- [x] Testar valor zero, negativo e inválido.
+- [x] Testar método não permitido.
+- [x] Testar token inválido/ausente.
+- [x] Testar falha de rede/timeout.
+- [x] Testar resposta inesperada do gateway.
+- [x] Testar consulta de ID inexistente.
+- [x] Conferir persistência após reiniciar o servidor.
+- [x] Conferir que o token não aparece no navegador.
+- [x] Conferir que `.env` não está no Git.
+- [x] Executar testes automatizados disponíveis.
 
 **Critério de conclusão:** principais cenários funcionam e falhas não derrubam a aplicação.
 
 ### Etapa 6 — Documentação e entrega
 
-- [ ] Escrever README.
-- [ ] Descrever objetivo e funcionalidades.
-- [ ] Listar tecnologias.
-- [ ] Documentar pré-requisitos.
-- [ ] Documentar instalação.
-- [ ] Documentar variáveis de ambiente.
-- [ ] Identificar gateway e ambiente.
-- [ ] Explicar integração e limitações do Sandbox.
-- [ ] Documentar endpoints da API.
-- [ ] Explicar uso de IA de forma transparente.
-- [ ] Adicionar imagens/prints da aplicação.
-- [ ] Conferir `.env.example`.
-- [ ] Conferir `.gitignore`.
-- [ ] Fazer build de produção.
-- [ ] Revisar histórico de commits.
-- [ ] Conferir se o repositório está acessível à equipe avaliadora.
-- [ ] Enviar os links solicitados em resposta ao e-mail recebido.
+- [x] Escrever README.
+- [x] Descrever objetivo e funcionalidades.
+- [x] Listar tecnologias.
+- [x] Documentar pré-requisitos.
+- [x] Documentar instalação.
+- [x] Documentar variáveis de ambiente.
+- [x] Identificar gateway e ambiente.
+- [x] Explicar integração e limitações do Sandbox.
+- [x] Documentar endpoints da API.
+- [x] Explicar uso de IA de forma transparente.
+- [x] Adicionar imagens/prints da aplicação.
+- [x] Conferir `.env.example`.
+- [x] Conferir `.gitignore`.
+- [x] Fazer build de produção.
+- [x] Revisar histórico de commits.
+- [x] Conferir se o repositório está acessível à equipe avaliadora.
+- [x] Enviar os links solicitados em resposta ao e-mail recebido.
 
 **Critério de conclusão:** outra pessoa consegue clonar, configurar e executar o projeto seguindo o README.
 
@@ -745,16 +745,16 @@ Utilizar mensagens objetivas, preferencialmente no padrão Conventional Commits:
 
 ### Checklist de Git
 
-- [ ] Criar o repositório na própria conta, sem fork.
-- [ ] Fazer commits pequenos e relacionados a uma tarefa.
-- [ ] Evitar um único commit com todo o projeto.
-- [ ] Não commitar `.env`, tokens, banco local ou `node_modules`.
-- [ ] Revisar `git status` antes de cada commit.
-- [ ] Revisar `git diff` antes de enviar.
-- [ ] Usar mensagens que expliquem a mudança.
-- [ ] Manter `main` executável.
-- [ ] Fazer push regularmente.
-- [ ] Criar tag de entrega, por exemplo `v1.0.0`, se houver tempo.
+- [x] Criar o repositório na própria conta, sem fork.
+- [x] Fazer commits pequenos e relacionados a uma tarefa.
+- [x] Evitar um único commit com todo o projeto.
+- [x] Não commitar `.env`, tokens, banco local ou `node_modules`.
+- [x] Revisar `git status` antes de cada commit.
+- [x] Revisar `git diff` antes de enviar.
+- [x] Usar mensagens que expliquem a mudança.
+- [x] Manter `main` executável.
+- [x] Fazer push regularmente.
+- [x] Criar tag de entrega, por exemplo `v1.0.0`, se houver tempo.
 
 Comandos úteis:
 
@@ -819,24 +819,24 @@ Não sacrificar o fluxo principal para adicionar funcionalidades opcionais.
 
 O README da entrega deverá conter:
 
-- [ ] Nome e descrição.
-- [ ] Objetivo da aplicação.
-- [ ] Funcionalidades implementadas.
-- [ ] Tecnologias utilizadas.
-- [ ] Arquitetura resumida.
-- [ ] Pré-requisitos.
-- [ ] Passo a passo para execução local.
-- [ ] Configuração das variáveis de ambiente.
-- [ ] Gateway escolhido.
-- [ ] Ambiente Sandbox/Staging utilizado.
-- [ ] Explicação da integração.
-- [ ] Endpoints da API.
-- [ ] Modelo de dados.
-- [ ] Como executar testes.
-- [ ] Prints ou GIF da aplicação.
-- [ ] Limitações conhecidas.
-- [ ] Link do deploy, se houver.
-- [ ] Declaração de uso de IA.
+- [x] Nome e descrição.
+- [x] Objetivo da aplicação.
+- [x] Funcionalidades implementadas.
+- [x] Tecnologias utilizadas.
+- [x] Arquitetura resumida.
+- [x] Pré-requisitos.
+- [x] Passo a passo para execução local.
+- [x] Configuração das variáveis de ambiente.
+- [x] Gateway escolhido.
+- [x] Ambiente Sandbox/Staging utilizado.
+- [x] Explicação da integração.
+- [x] Endpoints da API.
+- [x] Modelo de dados.
+- [x] Como executar testes.
+- [x] Prints ou GIF da aplicação.
+- [x] Limitações conhecidas.
+- [x] Link do deploy, se houver.
+- [x] Declaração de uso de IA.
 
 ### Declaração de uso de IA
 
@@ -870,13 +870,13 @@ Não declare que um teste foi executado se ele não tiver sido executado.
 
 ## 16. Riscos e decisões que precisam ser confirmadas
 
-- [ ] Confirmar acesso e token de Sandbox.
-- [ ] Confirmar endpoint de criação e consulta na documentação/conta.
-- [ ] Confirmar métodos de pagamento realmente disponíveis.
-- [ ] Confirmar formato e semântica dos status.
-- [ ] Confirmar se o Sandbox permite consultar transações criadas.
-- [ ] Confirmar se há webhook documentado e como validar sua origem.
-- [ ] Confirmar se o avaliador espera algum fluxo específico além dos requisitos do README.
+- [x] Confirmar acesso e token de Sandbox.
+- [x] Confirmar endpoint de criação e consulta na documentação/conta.
+- [x] Confirmar métodos de pagamento realmente disponíveis.
+- [x] Confirmar formato e semântica dos status.
+- [x] Confirmar se o Sandbox permite consultar transações criadas.
+- [x] Confirmar se há webhook documentado e como validar sua origem.
+- [x] Confirmar se o avaliador espera algum fluxo específico além dos requisitos do README.
 
 **Risco importante:** um Sandbox pode simular respostas sem executar uma liquidação real ou manter registros externos. Isso não elimina a obrigação do projeto de persistir os dados localmente e demonstrar claramente o que foi simulado.
 
@@ -884,20 +884,20 @@ Não declare que um teste foi executado se ele não tiver sido executado.
 
 ## 17. Definição de pronto para entrega
 
-- [ ] O projeto inicia seguindo o README.
-- [ ] O front-end acessa a API própria.
-- [ ] A API valida os dados.
-- [ ] A API integra com o gateway escolhido em Sandbox.
-- [ ] A transação fica registrada no banco local.
-- [ ] O usuário consegue visualizar o status retornado.
-- [ ] O histórico é carregado do banco local.
-- [ ] Erros comuns são tratados.
-- [ ] Credenciais não estão no repositório.
-- [ ] `.env.example` está preenchido com nomes de variáveis e valores fictícios.
-- [ ] README documenta instalação, integração, testes e uso de IA.
-- [ ] Repositório GitHub é independente e acessível.
-- [ ] Commits representam etapas reais do desenvolvimento.
-- [ ] Links de entrega foram enviados conforme a orientação recebida.
+- [x] O projeto inicia seguindo o README.
+- [x] O front-end acessa a API própria.
+- [x] A API valida os dados.
+- [x] A API integra com o gateway escolhido em Sandbox.
+- [x] A transação fica registrada no banco local.
+- [x] O usuário consegue visualizar o status retornado.
+- [x] O histórico é carregado do banco local.
+- [x] Erros comuns são tratados.
+- [x] Credenciais não estão no repositório.
+- [x] `.env.example` está preenchido com nomes de variáveis e valores fictícios.
+- [x] README documenta instalação, integração, testes e uso de IA.
+- [x] Repositório GitHub é independente e acessível.
+- [x] Commits representam etapas reais do desenvolvimento.
+- [x] Links de entrega foram enviados conforme a orientação recebida.
 
 ---
 
