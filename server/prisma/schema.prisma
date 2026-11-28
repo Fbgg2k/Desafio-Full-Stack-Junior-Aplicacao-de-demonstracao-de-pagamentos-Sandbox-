@@ -1,0 +1,29 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://www.prisma.io/docs
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Payment {
+  id               String   @id @default(uuid())
+  customerName     String
+  customerEmail    String
+  description      String
+  amountInCents    Int
+  currency         String   @default("BRL")
+  method           String
+  status           String   @default("PENDING")
+  gateway          String   @default("juntos-se-faz")
+  gatewayPaymentId String?
+  gatewayReference String?
+  gatewayResponse  String?
+  simulated        Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
