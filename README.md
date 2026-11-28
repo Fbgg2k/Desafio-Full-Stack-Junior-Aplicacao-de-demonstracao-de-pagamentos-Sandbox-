@@ -46,7 +46,7 @@ Demonstrar, de ponta a ponta, o fluxo de criação e consulta de pagamentos inte
                                       +--> Serviço de pagamentos
                                       |        |
                                       |        v
-                                      |   Adaptador Juntos Se Faz
+                                      |   Adaptador Pagsmile (ou Juntos Se Faz)
                                       |        |
                                       |        v
                                       |   Gateway Sandbox
@@ -122,7 +122,7 @@ JUNTOS_SE_FAZ_TOKEN=
 VITE_API_URL=http://localhost:3001/api
 ```
 
-Arquivos `.env.example` estão versionados com valores fictícios. Nunca versione `.env`, tokens, banco local ou `node_modules`.
+O `server/.env.example` está versionado com as credenciais de teste públicas do sandbox do Pagsmile (sem taxa). Nunca versione `.env` com credenciais de produção, banco local ou `node_modules`.
 
 ## 8. Gateway escolhido e ambiente
 
@@ -245,12 +245,14 @@ npm test
 - As credenciais versionadas são as de teste públicas do sandbox do Pagsmile (sem taxa). Credenciais de produção devem ser configuradas localmente.
 - O Sandbox simula transações; o histórico é mantido no banco local.
 - Sem autenticação de usuários (fora do escopo do MVP).
-- Sem webhook (o gateway não documenta validação de webhook utilizável para este fluxo).
+- Webhook não implementado (Pagsmile suporta `notify_url`, mas a validação de assinatura não foi incluída no MVP).
 - Sem Docker (diferencial opcional, não implementado no MVP).
 
-## 14. Link da aplicação hospedada
+## 14. Links de entrega
 
-Não disponível no momento (execução local conforme seção 6).
+- **Repositório:** https://github.com/Fbgg2k/Desafio-Full-Stack-Junior-Aplicacao-de-demonstracao-de-pagamentos-Sandbox-
+- **Tag de entrega:** v1.0.0
+- **Aplicação hospedada:** não disponível (execução local conforme seção 6).
 
 ## 15. Utilização de Inteligência Artificial
 
@@ -258,7 +260,7 @@ Não disponível no momento (execução local conforme seção 6).
 - **Etapas de utilização:** planejamento da estrutura, geração de código inicial do back-end e front-end, revisão de integração com o gateway, configuração de testes e redação da documentação.
 - **Partes apoiadas:** estrutura de pastas, adaptadores dos gateways (Pagsmile e Juntos Se Faz), serviços, controllers, componentes React, testes automatizados e README.
 - **Finalidade:** acelerar a implementação mantendo organização e boas práticas, com foco no fluxo principal de pagamentos.
-- **Revisão e validação:** todo código gerado foi analisado, ajustado quando necessário, compilado (`tsc`) e validado por meio de execução local e testes automatizados (5 testes de API + 1 teste de componente). A integração real com o Pagsmile foi validada com as credenciais de teste públicas do sandbox (criação de pagamento PIX e consulta de status).
+- **Revisão e validação:** todo código gerado foi analisado, ajustado quando necessário, compilado (`tsc`) e validado por meio de execução local e testes automatizados (14 testes de API + 1 teste de componente). A integração real com o Pagsmile foi validada com as credenciais de teste públicas do sandbox (criação de pagamento PIX e consulta de status).
 
 ## 16. Estrutura do repositório
 
