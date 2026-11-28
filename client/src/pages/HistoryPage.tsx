@@ -20,16 +20,23 @@ export default function HistoryPage() {
     })();
   }, []);
 
-  if (loading) return <main style={{ padding: 24 }}>Carregando...</main>;
-  if (error) return <main style={{ padding: 24, color: "#c53030" }}>{error}</main>;
-  if (items.length === 0) return <main style={{ padding: 24 }}>Nenhum pagamento encontrado.</main>;
+  if (loading) return <div className="card"><p>Carregando...</p></div>;
+  if (error) return <div className="alert alert-error">{error}</div>;
+  if (items.length === 0) {
+    return (
+      <div className="empty-state">
+        <h3>Nenhum pagamento encontrado</h3>
+        <p>Crie seu primeiro pagamento para vê-lo aqui.</p>
+      </div>
+    );
+  }
 
   return (
-    <main style={{ padding: 24, maxWidth: 720, margin: "0 auto" }}>
-      <h2>Histórico de pagamentos</h2>
+    <div>
+      <h2 className="card-title" style={{ marginBottom: 16 }}>Histórico de pagamentos</h2>
       {items.map((p) => (
         <PaymentCard key={p.id} payment={p} />
       ))}
-    </main>
+    </div>
   );
 }

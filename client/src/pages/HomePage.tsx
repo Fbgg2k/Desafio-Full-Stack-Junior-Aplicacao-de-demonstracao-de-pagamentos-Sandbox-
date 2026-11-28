@@ -2,20 +2,28 @@ import { Link } from "react-router-dom";
 
 export default function HomePage() {
   return (
-    <main style={{ padding: 24, maxWidth: 720, margin: "0 auto" }}>
+    <div className="hero">
       <h1>PayFlow Demo</h1>
-      <p>Plataforma de demonstração de pagamentos em ambiente Sandbox.</p>
-      <p style={{ color: "#b7791f", fontWeight: 600 }}>
-        Ambiente de testes — nenhuma transação financeira real é realizada.
+      <p>
+        Plataforma de demonstração de pagamentos integrada ao gateway Pagsmile em ambiente Sandbox. Crie pagamentos PIX e acompanhe o status em tempo real.
       </p>
-      <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
-        <Link to="/payments/new">
-          <button>Iniciar pagamento</button>
+      <div className="sandbox-banner">
+        ⚠️ Ambiente de testes — nenhuma transação financeira real é realizada.
+      </div>
+      <div className="action-cards">
+        <Link to="/payments/new" style={{ textDecoration: "none" }}>
+          <div className="action-card">
+            <h3>💳 Novo pagamento</h3>
+            <p>Inicie uma transação PIX em segundos.</p>
+          </div>
         </Link>
-        <Link to="/payments">
-          <button>Ver histórico</button>
+        <Link to="/payments" style={{ textDecoration: "none" }}>
+          <div className="action-card">
+            <h3>📋 Histórico</h3>
+            <p>Consulte todas as transações realizadas.</p>
+          </div>
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

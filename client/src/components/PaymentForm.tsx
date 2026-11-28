@@ -37,45 +37,36 @@ export default function PaymentForm({ onSuccess }: { onSuccess: (p: Payment) => 
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "grid", gap: 12, maxWidth: 480 }}>
-      <label>
-        Nome do cliente
-        <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
-      </label>
-      <label>
-        E-mail
-        <input type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} required />
-      </label>
-      <label>
-        Descrição do pedido
-        <input value={description} onChange={(e) => setDescription(e.target.value)} required />
-      </label>
-      <label>
-        Valor (R$)
-        <input value={amount} onChange={(e) => setAmount(e.target.value)} required />
-      </label>
-      <label>
-        Método de pagamento
-        <select value={method} onChange={(e) => setMethod(e.target.value)}>
-          <option value="pix">Pix</option>
-          <option value="card">Cartão</option>
-          <option value="boleto">Boleto</option>
-        </select>
-      </label>
-      {error && <p style={{ color: "#c53030", fontWeight: 500 }}>{error}</p>}
-      <button
-        type="submit"
-        disabled={loading}
-        style={{
-          background: loading ? "#a0aec0" : "#2b6cb0",
-          color: "#fff",
-          border: "none",
-          padding: "10px 16px",
-          borderRadius: 6,
-          cursor: loading ? "not-allowed" : "pointer",
-          fontWeight: 600,
-        }}
-      >
+    <form onSubmit={handleSubmit}>
+      <div className="form-group">
+        <label>Nome do cliente</label>
+        <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} required placeholder="Ex: João Silva" />
+      </div>
+      <div className="form-group">
+        <label>E-mail</label>
+        <input type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} required placeholder="joao@email.com" />
+      </div>
+      <div className="form-group">
+        <label>Descrição do pedido</label>
+        <input value={description} onChange={(e) => setDescription(e.target.value)} required placeholder="Ex: Pedido de demonstração" />
+      </div>
+      <div className="form-row">
+        <div className="form-group">
+          <label>Valor (R$)</label>
+          <input value={amount} onChange={(e) => setAmount(e.target.value)} required placeholder="49.90" />
+        </div>
+        <div className="form-group">
+          <label>Método de pagamento</label>
+          <select value={method} onChange={(e) => setMethod(e.target.value)}>
+            <option value="pix">Pix</option>
+            <option value="card">Cartão</option>
+            <option value="boleto">Boleto</option>
+          </select>
+        </div>
+      </div>
+      {error && <div className="alert alert-error">{error}</div>}
+      <button type="submit" className="btn btn-primary" disabled={loading} style={{ width: "100%" }}>
+        {loading && <span className="spinner" />}
         {loading ? "Processando pagamento..." : "Criar pagamento"}
       </button>
     </form>

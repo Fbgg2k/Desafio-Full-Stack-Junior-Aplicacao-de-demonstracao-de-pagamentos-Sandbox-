@@ -10,33 +10,16 @@ export default function QRCodeDisplay({ payment }: { payment: Payment }) {
   if (!qrImg && !qrUrl && !qrCode) return null;
 
   return (
-    <div
-      style={{
-        marginTop: 16,
-        padding: 16,
-        border: "1px solid #e2e8f0",
-        borderRadius: 8,
-        background: "#f7fafc",
-        textAlign: "center",
-      }}
-    >
-      <h3 style={{ marginTop: 0 }}>Pagamento PIX</h3>
+    <div className="qr-container">
+      <h3 style={{ marginTop: 0, marginBottom: 12 }}>Pagamento PIX</h3>
       {qrImg ? (
-        <img
-          src={qrImg}
-          alt="QR Code PIX"
-          style={{ width: 220, height: 220, margin: "0 auto", display: "block" }}
-        />
+        <img src={qrImg} alt="QR Code PIX" style={{ width: 220, height: 220 }} />
       ) : qrUrl ? (
-        <img
-          src={qrUrl}
-          alt="QR Code PIX"
-          style={{ width: 220, height: 220, margin: "0 auto", display: "block" }}
-        />
+        <img src={qrUrl} alt="QR Code PIX" style={{ width: 220, height: 220 }} />
       ) : null}
       {qrCode && (
         <details style={{ marginTop: 12, textAlign: "left" }}>
-          <summary style={{ cursor: "pointer", color: "#2b6cb0" }}>Código PIX (copiar)</summary>
+          <summary>Código PIX (copiar)</summary>
           <textarea
             readOnly
             value={qrCode}
@@ -47,13 +30,13 @@ export default function QRCodeDisplay({ payment }: { payment: Payment }) {
       )}
       {payUrl && (
         <p style={{ marginTop: 12 }}>
-          <a href={payUrl} target="_blank" rel="noopener noreferrer">
+          <a href={payUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
             Abrir página de pagamento
           </a>
         </p>
       )}
-      <p style={{ fontSize: 12, color: "#718096", marginTop: 8 }}>
-        QR Code expira em 2 horas. Este é um ambiente de testes.
+      <p style={{ fontSize: 12, color: "var(--color-muted)", marginTop: 12 }}>
+        QR Code expira em 2 horas. Ambiente de testes.
       </p>
     </div>
   );

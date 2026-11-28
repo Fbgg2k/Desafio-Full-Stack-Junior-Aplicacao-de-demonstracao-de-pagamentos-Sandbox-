@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { getPayment, refreshPayment } from "../services/api";
 import type { Payment } from "../services/api";
 import PaymentStatus from "../components/PaymentStatus";
@@ -42,32 +42,63 @@ export default function PaymentDetailsPage() {
     }
   };
 
-  if (loading) return <main style={{ padding: 24 }}>Carregando...</main>;
-  if (error) return <main style={{ padding: 24, color: "#c53030" }}>{error}</main>;
-  if (!payment) return <main style={{ padding: 24 }}>Não encontrado.</main>;
+  if (loading) return <div className="card"><p>Carregando...</p></div>;
+  if (error) return <div className="alert alert-error">{error}</div>;
+  if (!payment) return <div className="card"><p>Não encontrado.</p></div>;
 
   return (
-    <main style={{ padding: 24, maxWidth: 720, margin: "0 auto" }}>
-      <h2>Detalhes do pagamento</h2>
-      <p><strong>ID interno:</strong> {payment.id}</p>
-      <p><strong>ID externo:</strong> {payment.gatewayPaymentId || "—"}</p>
-      <p><strong>Gateway:</strong> {payment.gateway}</p>
-      <p><strong>Cliente:</strong> {payment.customerName} ({payment.customerEmail})</p>
-      <p><strong>Descrição:</strong> {payment.description}</p>
-      <p><strong>Valor:</strong> {payment.currency} {payment.amount.toFixed(2)}</p>
-      <p><strong>Método:</strong> {payment.method}</p>
-      <p><strong>Status:</strong> <PaymentStatus status={payment.status} /></p>
-      <p><strong>Criado em:</strong> {new Date(payment.createdAt).toLocaleString("pt-BR")}</p>
-      {payment.simulated && <p style={{ color: "#b7791f" }}>Resultado simulado (Sandbox).</p>}
+    <div className="card">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, flexWrap: "wrap", gap: 12 }}>
+        <h2 className="card-title" style={{ margin: 0 }}>Detalhes do pagamento</h2>
+        <PaymentStatus status={payment.status} />
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">ID interno</span>
+        <span className="detail-value">{payment.id}</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">ID externo</span>
+        <span className="detail-value">{payment.gatewayPaymentId || "—"}</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Gateway</span>
+        <span className="detail-value">{payment.gateway}</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Cliente</span>
+        <span className="detail-value">{payment.customerName} ({payment.customerEmail})</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Descrição</span>
+        <span className="detail-value">{payment.description}</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Valor</span>
+        <span className="detail-value">{payment.currency} {payment.amount.toFixed(2)}</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Método</span>
+        <span className="detail-value">{payment.method}</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Criado em</span>
+        <span className="detail-value">{new Date(payment.createdAt).toLocaleString("pt-BR")}</span>
+      </div>
+      {payment.simulated && <div className="alert alert-warning" style={{ marginTop: 12 }}>Resultado simulado (Sandbox).</div>}
       <QRCodeDisplay payment={payment} />
       {payment.gatewayResponse && (
-        <pre style={{ background: "#f7fafc", padding: 12, overflow: "auto" }}>
-          {JSON.stringify(payment.gatewayResponse, null, 2)}
-        </pre>
+        <details style={{ marginTop: 16 }}>
+          <summary>Resposta técnica (JSON)</summary>
+          <pre className="json-block">{JSON.stringify(payment.gatewayResponse, null, 2)}</pre>
+        </details>
       )}
-      <button onClick={handleRefresh} disabled={refreshing}>
-        {refreshing ? "Consultando..." : "Atualizar status"}
-      </button>
-    </main>
+      <div style={{ marginTop: 20, display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <button className="btn btn-primary" onClick={handleRefresh} disabled={refreshing}>
+          {refreshing && <span className="spinner" />}
+          {refreshing ? "Consultando..." : "Atualizar status"}
+        </button>
+        <Link to="/payments" className="btn btn-ghost">← Voltar ao histórico</Link>
+      </div>
+    </div>
   );
 }

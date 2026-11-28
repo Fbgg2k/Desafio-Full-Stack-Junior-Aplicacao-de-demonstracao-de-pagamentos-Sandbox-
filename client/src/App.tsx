@@ -7,17 +7,27 @@ import HistoryPage from "./pages/HistoryPage";
 export default function App() {
   return (
     <BrowserRouter>
-      <nav style={{ padding: 12, borderBottom: "1px solid #e2e8f0", display: "flex", gap: 12 }}>
-        <Link to="/">Início</Link>
-        <Link to="/payments/new">Novo pagamento</Link>
-        <Link to="/payments">Histórico</Link>
-      </nav>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/payments/new" element={<NewPaymentPage />} />
-        <Route path="/payments/:id" element={<PaymentDetailsPage />} />
-        <Route path="/payments" element={<HistoryPage />} />
-      </Routes>
+      <header className="app-header">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+          <span className="brand">PayFlow Demo</span>
+          <nav>
+            <Link to="/">Início</Link>
+            <Link to="/payments/new">Novo pagamento</Link>
+            <Link to="/payments">Histórico</Link>
+          </nav>
+        </div>
+      </header>
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/payments/new" element={<NewPaymentPage />} />
+          <Route path="/payments/:id" element={<PaymentDetailsPage />} />
+          <Route path="/payments" element={<HistoryPage />} />
+        </Routes>
+      </main>
+      <footer className="app-footer">
+        PayFlow Demo — Ambiente de testes (Sandbox). Nenhuma transação financeira real é realizada.
+      </footer>
     </BrowserRouter>
   );
 }

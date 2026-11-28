@@ -10,28 +10,43 @@ export default function NewPaymentPage() {
 
   if (result) {
     return (
-      <main style={{ padding: 24, maxWidth: 720, margin: "0 auto" }}>
-        <h2>Pagamento criado</h2>
-        <p>ID interno: {result.id}</p>
-        <p>Status: {result.status}</p>
-        {result.gatewayPaymentId && <p>ID externo: {result.gatewayPaymentId}</p>}
-        {result.simulated && <p style={{ color: "#b7791f" }}>Resultado simulado (Sandbox).</p>}
+      <div className="card">
+        <h2 className="card-title">Pagamento criado</h2>
+        <div className="detail-row">
+          <span className="detail-label">ID interno</span>
+          <span className="detail-value">{result.id}</span>
+        </div>
+        <div className="detail-row">
+          <span className="detail-label">ID externo</span>
+          <span className="detail-value">{result.gatewayPaymentId || "—"}</span>
+        </div>
+        <div className="detail-row">
+          <span className="detail-label">Status</span>
+          <span className="detail-value">{result.status}</span>
+        </div>
+        <div className="detail-row">
+          <span className="detail-label">Valor</span>
+          <span className="detail-value">{result.currency} {result.amount.toFixed(2)}</span>
+        </div>
+        {result.simulated && <div className="alert alert-warning" style={{ marginTop: 12 }}>Resultado simulado (Sandbox).</div>}
         <QRCodeDisplay payment={result} />
-        <details style={{ marginTop: 12 }}>
-          <summary style={{ cursor: "pointer", color: "#2b6cb0" }}>Resposta técnica (JSON)</summary>
-          <pre style={{ background: "#f7fafc", padding: 12, overflow: "auto", marginTop: 8 }}>
-            {JSON.stringify(result.gatewayResponse, null, 2)}
-          </pre>
+        <details style={{ marginTop: 16 }}>
+          <summary>Resposta técnica (JSON)</summary>
+          <pre className="json-block">{JSON.stringify(result.gatewayResponse, null, 2)}</pre>
         </details>
-        <button onClick={() => navigate(`/payments/${result.id}`)}>Ver detalhes</button>
-      </main>
+        <div style={{ marginTop: 20, display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <button className="btn btn-primary" onClick={() => navigate(`/payments/${result.id}`)}>Ver detalhes</button>
+          <button className="btn btn-ghost" onClick={() => setResult(null)}>Novo pagamento</button>
+        </div>
+      </div>
     );
   }
 
   return (
-    <main style={{ padding: 24, maxWidth: 720, margin: "0 auto" }}>
-      <h2>Novo pagamento</h2>
+    <div className="card">
+      <h2 className="card-title">Novo pagamento</h2>
+      <p className="card-subtitle">Preencha os dados para iniciar uma transação PIX.</p>
       <PaymentForm onSuccess={setResult} />
-    </main>
+    </div>
   );
 }
