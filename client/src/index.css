@@ -437,13 +437,23 @@ a:hover {
   color: var(--color-text);
 }
 
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+}
+
 .app-footer {
   text-align: center;
-  padding: 24px;
+  padding: 16px 24px;
   color: var(--color-muted);
   font-size: 13px;
   border-top: 1px solid var(--color-border);
-  margin-top: 40px;
+  background: var(--color-card);
 }
 
 pre.json-block {

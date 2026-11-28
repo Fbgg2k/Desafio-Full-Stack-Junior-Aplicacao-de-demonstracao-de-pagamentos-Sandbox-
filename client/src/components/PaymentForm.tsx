@@ -65,9 +65,9 @@ export default function PaymentForm({ onSuccess }: { onSuccess: (p: Payment) => 
         </div>
       </div>
       {error && <div className="alert alert-error">{error}</div>}
-      <button type="submit" className="btn btn-primary" disabled={loading} style={{ width: "100%" }}>
+      <button type="submit" className="btn btn-primary" disabled={loading} style={{ padding: "8px 20px", fontSize: 14 }}>
         {loading && <span className="spinner" />}
-        {loading ? "Processando pagamento..." : "Criar pagamento"}
+        {loading ? "Processando..." : "Criar pagamento"}
       </button>
     </form>
   );
