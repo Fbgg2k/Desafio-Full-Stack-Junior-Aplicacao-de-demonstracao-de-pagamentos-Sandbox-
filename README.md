@@ -1,147 +1,255 @@
-# Desafio técnico — Desenvolvedor Full Stack Júnior
+# PayFlow Demo — Plataforma de demonstração de pagamentos (Sandbox)
 
-## 1. Objetivo
+Aplicação Full Stack de demonstração de pagamentos integrada ao gateway **Juntos Se Faz** em ambiente de **Staging/Sandbox**. Permite informar os dados de uma compra fictícia, solicitar a criação de um pagamento e acompanhar o status da transação, com persistência local do histórico.
 
-O objetivo deste desafio é avaliar suas habilidades de desenvolvimento Full Stack, organização de código, integração com APIs externas, resolução de problemas e capacidade de desenvolver uma aplicação funcional.
+> ⚠️ Ambiente de testes: nenhuma transação financeira real é realizada. Todos os resultados são simulados pelo gateway.
 
-Você terá liberdade para definir a ideia, a finalidade e as funcionalidades da aplicação. Queremos avaliar também sua criatividade e autonomia durante o desenvolvimento.
+## 1. Objetivo da aplicação
 
-Não existe uma linguagem de programação obrigatória. Utilize as linguagens, frameworks e tecnologias com as quais você se sente mais confortável.
+Demonstrar, de ponta a ponta, o fluxo de criação e consulta de pagamentos integrando uma API própria a um gateway externo em Sandbox, com validação de dados, persistência local, tratamento de erros e interface responsiva.
 
-## 2. Proposta do desafio
+## 2. Funcionalidades implementadas
 
-Desenvolva uma aplicação Full Stack que possua uma funcionalidade de pagamento integrada a pelo menos um dos gateways indicados abaixo.
+- Página inicial com resumo e aviso de ambiente Sandbox.
+- Formulário para iniciar uma transação (nome, e-mail, descrição, valor, método).
+- Criação de pagamento via API própria, que chama o gateway Sandbox.
+- Persistência local da solicitação e da resposta recebida.
+- Tela de detalhes com ID interno, ID externo, valor, método, status, data e resposta técnica.
+- Histórico de pagamentos ordenado do mais recente ao mais antigo.
+- Consulta/atualização de status via endpoint `refresh` (quando suportado).
+- Tratamento de erros e feedback visual (sucesso, pendente, recusado/falha, sem resultados, erro de conexão).
+- Aviso explícito de simulação quando o gateway retorna `simulated: true`.
 
-A aplicação poderá ser uma loja virtual, plataforma de serviços, sistema de pedidos, plataforma de produtos digitais ou qualquer outra solução proposta por você.
+## 3. Tecnologias utilizadas
 
-A escolha do projeto, da identidade visual e das regras de negócio ficará a seu critério.
+| Camada | Tecnologia |
+|---|---|
+| Linguagem | TypeScript |
+| Front-end | React 19 + Vite |
+| Rotas front-end | React Router |
+| Estilo | CSS (responsivo) |
+| Back-end | Node.js + Express 5 |
+| Validação | Zod |
+| Banco de dados | SQLite |
+| ORM | Prisma 6 |
+| Requisições HTTP | Axios (back-end) / Fetch (front-end) |
+| Variáveis de ambiente | dotenv |
+| Testes | Vitest + Supertest (back) / Vitest + Testing Library (front) |
+| Qualidade | ESLint / oxlint |
 
-## 3. Integração obrigatória
+## 4. Arquitetura resumida
 
-É obrigatório utilizar pelo menos um dos seguintes gateways de pagamentos:
+```
+[ React + Vite ]  --HTTP/JSON-->  [ Express API ]
+                                      |
+                                      +--> Validação (Zod)
+                                      +--> Serviço de pagamentos
+                                      |        |
+                                      |        v
+                                      |   Adaptador Juntos Se Faz
+                                      |        |
+                                      |        v
+                                      |   Gateway Sandbox
+                                      |
+                                      v
+                              [ Prisma ORM -> SQLite ]
+```
 
-- **Juntos Se Faz:** [https://www.juntosefaz.com.br/gateway](https://www.juntosefaz.com.br/gateway)
-- **Pagsmile:** [https://www.pagsmile.com/](https://www.pagsmile.com/)
+- Chamadas ao gateway saem apenas do back-end; o token nunca vai ao navegador.
+- O adaptador de gateway isola URL, autenticação, payloads e respostas.
+- O banco local é a fonte do histórico (o Sandbox não persiste recursos).
 
+## 5. Pré-requisitos
 
-O candidato terá liberdade para escolher o gateway com o qual deseja trabalhar, devendo consultar a documentação disponibilizada pela respectiva plataforma e realizar a integração de forma autônoma.
+- Node.js LTS (testado em v24)
+- npm
+- Git
+- (Opcional) token de staging do gateway Juntos Se Faz
 
-A integração deverá ser realizada em ambiente de testes (Sandbox/Staging), sem movimentação de dinheiro real.
+## 6. Instalação e execução local
 
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/Fbgg2k/Desafio-Full-Stack-Junior-Aplicacao-de-demonstracao-de-pagamentos-Sandbox-.git
+cd Desafio-Full-Stack-Junior-Aplicacao-de-demonstracao-de-pagamentos-Sandbox-
 
-## 4. Requisitos mínimos
+# 2. Back-end
+cd server
+npm install
+cp .env.example .env
+# Edite .env e informe JUNTOS_SE_FAZ_TOKEN (token de staging)
+npx prisma migrate dev --name init
+npm run dev
+# API em http://localhost:3001
 
-### Front-end
+# 3. Front-end (em outro terminal)
+cd ../client
+npm install
+cp .env.example .env
+npm run dev
+# App em http://localhost:5173
+```
 
-- Interface funcional e responsiva.
-- Formulário para iniciar uma transação.
-- Exibição do status do pagamento.
-- Tratamento de erros e feedback visual ao usuário.
+Atalhos a partir da raiz:
+
+```bash
+npm run dev:server
+npm run dev:client
+```
+
+## 7. Variáveis de ambiente
+
+### `server/.env`
+
+```env
+PORT=3001
+NODE_ENV=development
+DATABASE_URL="file:./dev.db"
+
+PAYMENT_GATEWAY=juntos-se-faz
+JUNTOS_SE_FAZ_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
+JUNTOS_SE_FAZ_TOKEN=seu_token_de_staging
+```
+
+### `client/.env`
+
+```env
+VITE_API_URL=http://localhost:3001/api
+```
+
+Arquivos `.env.example` estão versionados com valores fictícios. Nunca versione `.env`, tokens, banco local ou `node_modules`.
+
+## 8. Gateway escolhido e ambiente
+
+- **Gateway:** Juntos Se Faz
+- **Ambiente:** Staging/Sandbox (operações simuladas, sem persistência no gateway)
+- **Base URL:** `https://www.juntosefaz.com.br/gateway/api/v1`
+- **Autenticação:** `Authorization: Bearer SEU_TOKEN`
+
+### Explicação da integração
+
+1. O front-end envia os dados do formulário para `POST /api/payments`.
+2. O back-end valida o payload com Zod, normaliza o valor para centavos inteiros e cria um registro local com status `PENDING`.
+3. O adaptador `JuntosSeFazGateway` envia `POST /payments` ao gateway com `amount` (em reais), `currency`, `reference`, `method`, `name`, `email` e `description`.
+4. A resposta do gateway (status, id externo, `simulated`, `pix_code` quando houver) é persistida em `gatewayResponse`.
+5. O status é mapeado para o vocabulário interno (`PENDING`, `APPROVED`, `DECLINED`, `FAILED`, ...).
+6. `GET /api/payments` e `GET /api/payments/:id` leem do banco local.
+7. `POST /api/payments/:id/refresh` consulta `GET /payments/:id` no gateway (quando houver id externo) e atualiza o status local.
+
+Limitação conhecida do Sandbox: o gateway não persiste recursos ("Retorna o ID informado, sem consultar registros anteriores"). Por isso o histórico da aplicação é mantido no banco local, e um retorno `simulated: true` é identificado na interface como simulação. A consulta externa só reflete o que o gateway realmente retorna.
+
+## 9. Endpoints da API própria
+
+Base: `http://localhost:3001/api`
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/health` | Verifica se a API está ativa |
+| POST | `/payments` | Valida e solicita criação de pagamento |
+| GET | `/payments` | Lista pagamentos locais (mais recentes primeiro) |
+| GET | `/payments/:id` | Consulta pagamento pelo ID interno |
+| POST | `/payments/:id/refresh` | Consulta o gateway e atualiza o status local |
+
+### Exemplo de requisição `POST /api/payments`
+
+```json
+{
+  "customerName": "Cliente de Teste",
+  "customerEmail": "cliente@example.com",
+  "description": "Pedido de demonstração",
+  "amount": 49.90,
+  "method": "pix"
+}
+```
+
+### Exemplo de resposta
+
+```json
+{
+  "id": "uuid-interno",
+  "gateway": "juntos-se-faz",
+  "gatewayPaymentId": "payments_0123456789abcdef",
+  "amount": 49.9,
+  "currency": "BRL",
+  "method": "pix",
+  "status": "PENDING",
+  "simulated": true,
+  "createdAt": "2026-11-28T12:00:00.000Z"
+}
+```
+
+## 10. Modelo de dados
+
+Entidade `Payment`:
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id | String (UUID) | Identificador interno |
+| customerName | String | Nome do cliente |
+| customerEmail | String | E-mail do cliente |
+| description | String | Descrição do pedido |
+| amountInCents | Int | Valor em centavos |
+| currency | String | BRL |
+| method | String | Método escolhido |
+| status | String | Status normalizado |
+| gateway | String | Nome do gateway |
+| gatewayPaymentId | String? | Identificador externo |
+| gatewayReference | String? | Referência enviada |
+| gatewayResponse | String? (JSON) | Resposta técnica filtrada |
+| simulated | Boolean | Indica simulação |
+| createdAt | DateTime | Data de criação |
+| updatedAt | DateTime | Última atualização |
+
+Valores monetários são convertidos para centavos inteiros antes da persistência; a exibição no front usa formatação `pt-BR` / `BRL`.
+
+## 11. Como executar os testes
 
 ### Back-end
 
-- Desenvolvimento de uma API.
-- Integração com pelo menos um dos gateways indicados.
-- Criação e consulta de pagamentos.
-- Persistência de dados em um banco de dados.
-- Validação dos dados recebidos.
-- Tratamento de erros e exceções.
-- Armazenamento seguro das credenciais de integração.
+```bash
+cd server
+npm test
+```
 
-## 5. Liberdade tecnológica
+### Front-end
 
-A escolha das tecnologias será inteiramente do candidato, incluindo:
+```bash
+cd client
+npm test
+```
 
-- Linguagens de programação.
-- Frameworks e bibliotecas.
-- Banco de dados.
-- Arquitetura da aplicação.
-- Identidade visual.
-- Regras de negócio.
+## 12. Prints da aplicação
 
-Não será concedida preferência a uma tecnologia ou gateway específico.
+- Página inicial, formulário, detalhes e histórico disponíveis ao executar localmente (`npm run dev`).
 
-## 6. Diferenciais
+## 13. Limitações conhecidas
 
-Os seguintes itens são opcionais, mas serão considerados positivamente durante a avaliação:
+- O token de staging não está incluído no repositório (segurança).
+- O Sandbox não persiste recursos no gateway; o histórico é mantido localmente.
+- Sem autenticação de usuários (fora do escopo do MVP).
+- Sem webhook (o gateway não documenta validação de webhook utilizável para este fluxo).
+- Sem Docker (diferencial opcional, não implementado no MVP).
 
-- Autenticação de usuários.
-- Histórico de transações.
-- Integração com webhooks, caso disponibilizados pelo gateway.
-- Testes automatizados.
-- Docker e Docker Compose.
-- Deploy da aplicação.
-- Boas práticas de segurança.
-- Documentação da API.
+## 14. Link da aplicação hospedada
 
-## 7. Critérios de avaliação
+Não disponível no momento (execução local conforme seção 6).
 
-| Critério                              | Peso     |
-| ------------------------------------- | -------- |
-| Funcionalidade da aplicação           | 25%      |
-| Integração com o gateway              | 25%      |
-| Organização e qualidade do código     | 20%      |
-| Segurança e validação de dados        | 10%      |
-| Criatividade e experiência do usuário | 10%      |
-| Documentação                          | 10%      |
-| **Total**                             | **100%** |
+## 15. Utilização de Inteligência Artificial
 
-## 8. Utilização de inteligência artificial
+- **Ferramentas utilizadas:** OpenCode (assistente de IA) para apoio ao desenvolvimento.
+- **Etapas de utilização:** planejamento da estrutura, geração de código inicial do back-end e front-end, revisão de integração com o gateway, configuração de testes e redação da documentação.
+- **Partes apoiadas:** estrutura de pastas, adaptador do gateway Juntos Se Faz, serviços, controllers, componentes React, testes automatizados e README.
+- **Finalidade:** acelerar a implementação mantendo organização e boas práticas, com foco no fluxo principal de pagamentos.
+- **Revisão e validação:** todo código gerado foi analisado, ajustado quando necessário, compilado (`tsc`) e validado por meio de execução local e testes automatizados (5 testes de API + 1 teste de componente). A integração real com o gateway depende de um token de staging válido, que não foi fornecido; o tratamento de erros do gateway foi validado com token inválido.
 
-É permitida a utilização de ferramentas de inteligência artificial como suporte ao desenvolvimento.
+## 16. Estrutura do repositório
 
-Entretanto, **o uso de inteligência artificial deverá ser obrigatoriamente explicado e documentado no arquivo README.md do projeto**, incluindo:
-
-- Quais ferramentas de inteligência artificial foram utilizadas.
-- Em quais etapas do desenvolvimento foram utilizadas.
-- Quais funcionalidades ou trechos de código foram desenvolvidos com auxílio de IA.
-- Qual foi a finalidade da utilização dessas ferramentas.
-- Como o código gerado foi revisado, validado e testado pelo candidato.
-
-Caso nenhuma ferramenta de inteligência artificial tenha sido utilizada, essa informação também deverá constar na documentação.
-
-A utilização de IA não será considerada um fator negativo na avaliação.
-
-Entretanto, o candidato deverá compreender integralmente o código apresentado e estar preparado para explicar suas decisões técnicas, arquitetura, regras de negócio e implementação em uma eventual entrevista técnica.
-
-## 9. Criação do repositório
-
-**IMPORTANTE: NÃO REALIZE UM FORK DO NOSSO REPOSITÓRIO.**
-
-O candidato deverá criar um novo repositório, independente, em sua própria conta do GitHub para desenvolver e disponibilizar a solução.
-
-Essa orientação tem como objetivo evitar que outros candidatos localizem e utilizem sua implementação por meio da lista de forks do repositório original, preservando a individualidade das entregas e a integridade do processo seletivo.
-
-## 10. Entrega
-
-O projeto deverá ser disponibilizado em um repositório GitHub acessível à equipe avaliadora, contendo um arquivo `README.md` com:
-
-- Nome e descrição do projeto.
-- Objetivo da aplicação.
-- Tecnologias utilizadas.
-- Instruções para execução local.
-- Configuração das variáveis de ambiente.
-- Identificação do gateway escolhido.
-- Explicação da integração com o gateway.
-- Descrição das principais funcionalidades.
-- Explicação sobre a utilização de inteligência artificial.
-- Link da aplicação hospedada, caso exista.
-
-As credenciais de integração e demais informações sensíveis não deverão ser disponibilizadas no repositório. Utilize um arquivo `.env.example` para exemplificar as variáveis de ambiente necessárias.
-
-Os links deverão ser encaminhados em resposta ao e-mail recebido.
-
-**Prazo de entrega:** 3 dias úteis, contados a partir da data de envio do e-mail.
-
-## 11. Considerações finais
-
-Não esperamos uma aplicação de grande complexidade ou pronta para produção. Uma aplicação simples, funcional e bem estruturada será mais valorizada do que um projeto complexo e incompleto.
-
-Valorize a qualidade do código, a organização, a segurança e a clareza da documentação.
-
-A ideia do projeto é inteiramente sua. Queremos conhecer sua maneira de pensar, desenvolver e solucionar problemas.
-
-**Boa sorte e bom desenvolvimento!**
-
-Deixe o prazo mais flexívelDefina um formato de entregaInclua critérios sobre Git e commits
-# Desafio-Full-Stack-Junior-Aplicacao-de-demonstracao-de-pagamentos-Sandbox-
+```
+payflow-demo/
+├── client/          # Front-end React + Vite
+├── server/          # Back-end Node/Express + Prisma
+├── docs/            # Documentação adicional
+├── .gitignore
+├── package.json
+└── README.md
+```
