@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - DATABASE_URL=file:/app/prisma/dev.db
+      - PAYMENT_GATEWAY=pagsmile
+      - PAGSMILE_BASE_URL=https://gateway-test.pagsmile.com
+      - PAGSMILE_APP_ID=16258292145316638
+      - PAGSMILE_SECURITY_KEY=Pagsmile_sk_d501d5dcd5298d97c06e3b28b069fcff7459f6673b21c11ea6743908396d9615
+      - JUNTOS_SE_FAZ_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
+      - JUNTOS_SE_FAZ_TOKEN=
+    volumes:
+      - server_data:/app/prisma
+    restart: unless-stopped
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:3001/api
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  server_data:

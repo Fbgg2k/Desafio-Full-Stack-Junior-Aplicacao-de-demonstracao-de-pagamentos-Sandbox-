@@ -97,6 +97,15 @@ npm run dev:server
 npm run dev:client
 ```
 
+### Execução com Docker (opcional)
+
+```bash
+docker compose up --build
+```
+
+- Front-end: http://localhost:8080
+- Back-end: http://localhost:3001
+
 ## 7. Variáveis de ambiente
 
 ### `server/.env`
@@ -246,7 +255,7 @@ npm test
 - O Sandbox simula transações; o histórico é mantido no banco local.
 - Sem autenticação de usuários (fora do escopo do MVP).
 - Webhook não implementado (Pagsmile suporta `notify_url`, mas a validação de assinatura não foi incluída no MVP).
-- Sem Docker (diferencial opcional, não implementado no MVP).
+- Docker e Docker Compose disponíveis (diferencial implementado).
 
 ## 14. Links de entrega
 
