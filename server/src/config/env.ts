@@ -11,6 +11,7 @@ const envSchema = z.object({
   PAGSMILE_BASE_URL: z.string().url().default("https://gateway-test.pagsmile.com"),
   PAGSMILE_APP_ID: z.string().default(""),
   PAGSMILE_SECURITY_KEY: z.string().default(""),
+  PAGSMILE_NOTIFY_URL: z.string().default("http://localhost:3001/api/webhooks/pagsmile"),
 });
 
 export const env = envSchema.parse(process.env);

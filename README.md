@@ -166,6 +166,7 @@ Base: `http://localhost:3001/api`
 | GET | `/payments` | Lista pagamentos locais (mais recentes primeiro) |
 | GET | `/payments/:id` | Consulta pagamento pelo ID interno |
 | POST | `/payments/:id/refresh` | Consulta o gateway e atualiza o status local |
+| POST | `/webhooks/pagsmile` | Recebe notificações de status do Pagsmile |
 
 ### Exemplo de requisição `POST /api/payments`
 
@@ -254,7 +255,7 @@ npm test
 - As credenciais versionadas são as de teste públicas do sandbox do Pagsmile (sem taxa). Credenciais de produção devem ser configuradas localmente.
 - O Sandbox simula transações; o histórico é mantido no banco local.
 - Sem autenticação de usuários (fora do escopo do MVP).
-- Webhook não implementado (Pagsmile suporta `notify_url`, mas a validação de assinatura não foi incluída no MVP).
+- Webhook implementado (`POST /api/webhooks/pagsmile`) com validação de assinatura HMAC-SHA256 (Pagsmile-Signature).
 - Docker e Docker Compose disponíveis (diferencial implementado).
 
 ## 14. Links de entrega

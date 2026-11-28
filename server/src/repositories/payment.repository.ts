@@ -27,6 +27,9 @@ export const paymentRepository = {
   async findById(id: string) {
     return prisma.payment.findUnique({ where: { id } });
   },
+  async findByGatewayPaymentId(gatewayPaymentId: string) {
+    return prisma.payment.findFirst({ where: { gatewayPaymentId } });
+  },
   async findAll() {
     return prisma.payment.findMany({ orderBy: { createdAt: "desc" } });
   },

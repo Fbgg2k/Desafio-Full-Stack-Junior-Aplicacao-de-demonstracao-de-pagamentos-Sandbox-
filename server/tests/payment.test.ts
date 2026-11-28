@@ -179,3 +179,44 @@ describe("PayFlow API", () => {
     expect(res.body.error).toContain("indisponível");
   });
 });
+
+describe("Webhook Pagsmile", () => {
+  const app = createApp();
+
+  it("returns 200 for unknown payment", async () => {
+    const res = await request(app).post("/api/webhooks/pagsmile").send({
+      trade_no: "unknown_trade",
+      out_trade_no: "unknown_ref",
+      trade_status: "SUCCESS",
+    });
+    expect(res.status).toBe(200);
+    expect(res.body.received).toBe(true);
+  });
+
+  it("updates payment status on webhook", async () => {
+    createPaymentMock.mockResolvedValueOnce({
+      gatewayPaymentId: "gw_webhook",
+      status: "PENDING",
+      simulated: true,
+      raw: { code: "10000", trade_no: "gw_webhook", trade_status: "PROCESSING" },
+    });
+    const created = await request(app).post("/api/payments").send({
+      customerName: "Cliente Teste",
+      customerEmail: "cliente@example.com",
+      description: "Pedido demo",
+      amount: 49.9,
+      method: "pix",
+    });
+    const id = created.body.id;
+
+    const res = await request(app).post("/api/webhooks/pagsmile").send({
+      trade_no: "gw_webhook",
+      out_trade_no: created.body.gatewayReference || "ref",
+      trade_status: "SUCCESS",
+    });
+    expect(res.status).toBe(200);
+
+    const detail = await request(app).get(`/api/payments/${id}`);
+    expect(detail.body.status).toBe("APPROVED");
+  });
+});

@@ -49,7 +49,7 @@ export class PagsmileGateway implements PaymentGateway {
         order_amount: (input.amountInCents / 100).toFixed(2),
         subject: input.description.slice(0, 128),
         content: input.description.slice(0, 255),
-        notify_url: "https://example.com/notify",
+        notify_url: env.PAGSMILE_NOTIFY_URL,
         buyer_id: "buyer_payflow",
         customer: {
           name: input.customerName,

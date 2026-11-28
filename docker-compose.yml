@@ -15,6 +15,7 @@ services:
       - PAGSMILE_BASE_URL=https://gateway-test.pagsmile.com
       - PAGSMILE_APP_ID=16258292145316638
       - PAGSMILE_SECURITY_KEY=Pagsmile_sk_d501d5dcd5298d97c06e3b28b069fcff7459f6673b21c11ea6743908396d9615
+      - PAGSMILE_NOTIFY_URL=http://localhost:3001/api/webhooks/pagsmile
       - JUNTOS_SE_FAZ_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
       - JUNTOS_SE_FAZ_TOKEN=
     volumes:
