@@ -226,9 +226,19 @@ cd client
 npm test
 ```
 
-## 12. Prints da aplicação
+## 12. Screenshots da aplicação
 
-- Página inicial, formulário, detalhes e histórico disponíveis ao executar localmente (`npm run dev`).
+### Página inicial
+![Home](docs/screenshots/home.jpg)
+
+### Novo pagamento
+![Novo pagamento](docs/screenshots/new-payment.jpg)
+
+### Detalhes do pagamento
+![Detalhes](docs/screenshots/details.jpg)
+
+### Histórico de pagamentos
+![Histórico](docs/screenshots/history.jpg)
 
 ## 13. Limitações conhecidas
 
