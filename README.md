@@ -1,6 +1,6 @@
 # PayFlow Demo — Plataforma de demonstração de pagamentos (Sandbox)
 
-Aplicação Full Stack de demonstração de pagamentos integrada ao gateway **Juntos Se Faz** em ambiente de **Staging/Sandbox**. Permite informar os dados de uma compra fictícia, solicitar a criação de um pagamento e acompanhar o status da transação, com persistência local do histórico.
+Aplicação Full Stack de demonstração de pagamentos integrada ao gateway **Pagsmile** em ambiente de **Sandbox**. Permite informar os dados de uma compra fictícia, solicitar a criação de um pagamento (Pix) e acompanhar o status da transação, com persistência local do histórico. O adaptador do gateway Juntos Se Faz também está disponível como alternativa (requer token de staging pago).
 
 > ⚠️ Ambiente de testes: nenhuma transação financeira real é realizada. Todos os resultados são simulados pelo gateway.
 
@@ -64,7 +64,7 @@ Demonstrar, de ponta a ponta, o fluxo de criação e consulta de pagamentos inte
 - Node.js LTS (testado em v24)
 - npm
 - Git
-- (Opcional) token de staging do gateway Juntos Se Faz
+- (Opcional) credenciais de produção do Pagsmile para uso real
 
 ## 6. Instalação e execução local
 
@@ -77,7 +77,7 @@ cd Desafio-Full-Stack-Junior-Aplicacao-de-demonstracao-de-pagamentos-Sandbox-
 cd server
 npm install
 cp .env.example .env
-# Edite .env e informe JUNTOS_SE_FAZ_TOKEN (token de staging)
+# As credenciais de teste do Pagsmile já estão no .env.example (sandbox gratuito)
 npx prisma migrate dev --name init
 npm run dev
 # API em http://localhost:3001
@@ -106,9 +106,14 @@ PORT=3001
 NODE_ENV=development
 DATABASE_URL="file:./dev.db"
 
-PAYMENT_GATEWAY=juntos-se-faz
+PAYMENT_GATEWAY=pagsmile
+PAGSMILE_BASE_URL=https://gateway-test.pagsmile.com
+PAGSMILE_APP_ID=16258292145316638
+PAGSMILE_SECURITY_KEY=Pagsmile_sk_d501d5dcd5298d97c06e3b28b069fcff7459f6673b21c11ea6743908396d9615
+
+# Opcional: Juntos Se Faz (requer token de staging pago; não recomendado)
 JUNTOS_SE_FAZ_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
-JUNTOS_SE_FAZ_TOKEN=seu_token_de_staging
+JUNTOS_SE_FAZ_TOKEN=
 ```
 
 ### `client/.env`
@@ -121,22 +126,25 @@ Arquivos `.env.example` estão versionados com valores fictícios. Nunca version
 
 ## 8. Gateway escolhido e ambiente
 
-- **Gateway:** Juntos Se Faz
-- **Ambiente:** Staging/Sandbox (operações simuladas, sem persistência no gateway)
-- **Base URL:** `https://www.juntosefaz.com.br/gateway/api/v1`
-- **Autenticação:** `Authorization: Bearer SEU_TOKEN`
+- **Gateway:** Pagsmile
+- **Ambiente:** Sandbox (operações simuladas, sem transações reais)
+- **Base URL:** `https://gateway-test.pagsmile.com`
+- **Autenticação:** `Authorization: Basic Base64(app_id:security_key)`
+- **Método principal:** PIX (QR Code retornado pelo gateway)
+
+Um adaptador alternativo para o gateway **Juntos Se Faz** está disponível (`JuntosSeFazGateway`), ativável via `PAYMENT_GATEWAY=juntos-se-faz`, mas requer um token de staging pago (não recomendado).
 
 ### Explicação da integração
 
 1. O front-end envia os dados do formulário para `POST /api/payments`.
 2. O back-end valida o payload com Zod, normaliza o valor para centavos inteiros e cria um registro local com status `PENDING`.
-3. O adaptador `JuntosSeFazGateway` envia `POST /payments` ao gateway com `amount` (em reais), `currency`, `reference`, `method`, `name`, `email` e `description`.
-4. A resposta do gateway (status, id externo, `simulated`, `pix_code` quando houver) é persistida em `gatewayResponse`.
+3. O adaptador `PagsmileGateway` envia `POST /trade/pay` ao gateway com `app_id`, `timestamp`, `out_trade_no` (referência), `method` (PIX), `order_currency`, `order_amount`, `subject`, `content`, `notify_url`, `buyer_id`, `customer` e `address`.
+4. A resposta do gateway (status `PROCESSING`, `trade_no`, `qr_code`, `qr_code_url`, `pay_url`) é persistida em `gatewayResponse`.
 5. O status é mapeado para o vocabulário interno (`PENDING`, `APPROVED`, `DECLINED`, `FAILED`, ...).
 6. `GET /api/payments` e `GET /api/payments/:id` leem do banco local.
-7. `POST /api/payments/:id/refresh` consulta `GET /payments/:id` no gateway (quando houver id externo) e atualiza o status local.
+7. `POST /api/payments/:id/refresh` consulta `POST /trade/query` no gateway (por `trade_no`) e atualiza o status local.
 
-Limitação conhecida do Sandbox: o gateway não persiste recursos ("Retorna o ID informado, sem consultar registros anteriores"). Por isso o histórico da aplicação é mantido no banco local, e um retorno `simulated: true` é identificado na interface como simulação. A consulta externa só reflete o que o gateway realmente retorna.
+A integração real foi validada com as credenciais de teste públicas do Pagsmile (sandbox gratuito). O QR Code retornado é exibido na resposta técnica da transação.
 
 ## 9. Endpoints da API própria
 
@@ -167,8 +175,8 @@ Base: `http://localhost:3001/api`
 ```json
 {
   "id": "uuid-interno",
-  "gateway": "juntos-se-faz",
-  "gatewayPaymentId": "payments_0123456789abcdef",
+  "gateway": "pagsmile",
+  "gatewayPaymentId": "2026112815200400073",
   "amount": 49.9,
   "currency": "BRL",
   "method": "pix",
@@ -224,8 +232,8 @@ npm test
 
 ## 13. Limitações conhecidas
 
-- O token de staging não está incluído no repositório (segurança).
-- O Sandbox não persiste recursos no gateway; o histórico é mantido localmente.
+- As credenciais versionadas são as de teste públicas do sandbox do Pagsmile (sem taxa). Credenciais de produção devem ser configuradas localmente.
+- O Sandbox simula transações; o histórico é mantido no banco local.
 - Sem autenticação de usuários (fora do escopo do MVP).
 - Sem webhook (o gateway não documenta validação de webhook utilizável para este fluxo).
 - Sem Docker (diferencial opcional, não implementado no MVP).
@@ -238,9 +246,9 @@ Não disponível no momento (execução local conforme seção 6).
 
 - **Ferramentas utilizadas:** OpenCode (assistente de IA) para apoio ao desenvolvimento.
 - **Etapas de utilização:** planejamento da estrutura, geração de código inicial do back-end e front-end, revisão de integração com o gateway, configuração de testes e redação da documentação.
-- **Partes apoiadas:** estrutura de pastas, adaptador do gateway Juntos Se Faz, serviços, controllers, componentes React, testes automatizados e README.
+- **Partes apoiadas:** estrutura de pastas, adaptadores dos gateways (Pagsmile e Juntos Se Faz), serviços, controllers, componentes React, testes automatizados e README.
 - **Finalidade:** acelerar a implementação mantendo organização e boas práticas, com foco no fluxo principal de pagamentos.
-- **Revisão e validação:** todo código gerado foi analisado, ajustado quando necessário, compilado (`tsc`) e validado por meio de execução local e testes automatizados (5 testes de API + 1 teste de componente). A integração real com o gateway depende de um token de staging válido, que não foi fornecido; o tratamento de erros do gateway foi validado com token inválido.
+- **Revisão e validação:** todo código gerado foi analisado, ajustado quando necessário, compilado (`tsc`) e validado por meio de execução local e testes automatizados (5 testes de API + 1 teste de componente). A integração real com o Pagsmile foi validada com as credenciais de teste públicas do sandbox (criação de pagamento PIX e consulta de status).
 
 ## 16. Estrutura do repositório
 

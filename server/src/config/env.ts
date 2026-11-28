@@ -7,7 +7,10 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
   PAYMENT_GATEWAY: z.string().default("juntos-se-faz"),
   JUNTOS_SE_FAZ_BASE_URL: z.string().url().default("https://www.juntosefaz.com.br/gateway/api/v1"),
-  JUNTOS_SE_FAZ_TOKEN: z.string().min(1, "JUNTOS_SE_FAZ_TOKEN é obrigatório"),
+  JUNTOS_SE_FAZ_TOKEN: z.string().default(""),
+  PAGSMILE_BASE_URL: z.string().url().default("https://gateway-test.pagsmile.com"),
+  PAGSMILE_APP_ID: z.string().default(""),
+  PAGSMILE_SECURITY_KEY: z.string().default(""),
 });
 
 export const env = envSchema.parse(process.env);
