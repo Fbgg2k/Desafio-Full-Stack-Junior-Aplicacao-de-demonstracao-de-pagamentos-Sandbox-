@@ -84,7 +84,7 @@ export default function PaymentDetailsPage() {
         <span className="detail-label">Criado em</span>
         <span className="detail-value">{new Date(payment.createdAt).toLocaleString("pt-BR")}</span>
       </div>
-      {payment.simulated && <div className="alert alert-warning" style={{ marginTop: 12 }}>Resultado simulado (Sandbox).</div>}
+      {payment.simulated && <div className="alert alert-warning" style={{ marginTop: 12 }}>Resultado simulado; nenhuma transação financeira real foi realizada.</div>}
       <QRCodeDisplay payment={payment} />
       {payment.gatewayResponse && (
         <details style={{ marginTop: 16 }}>

@@ -6,32 +6,34 @@ services:
       context: ./server
       dockerfile: Dockerfile
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
     environment:
       - PORT=3001
+      - HOST=0.0.0.0
       - NODE_ENV=production
-      - DATABASE_URL=file:/app/prisma/dev.db
-      - PAYMENT_GATEWAY=pagsmile
-      - PAGSMILE_BASE_URL=https://gateway-test.pagsmile.com
-      - PAGSMILE_APP_ID=16258292145316638
-      - PAGSMILE_SECURITY_KEY=Pagsmile_sk_d501d5dcd5298d97c06e3b28b069fcff7459f6673b21c11ea6743908396d9615
-      - PAGSMILE_NOTIFY_URL=http://localhost:3001/api/webhooks/pagsmile
-      - JUNTOS_SE_FAZ_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
-      - JUNTOS_SE_FAZ_TOKEN=
+      - DATABASE_URL=file:/app/data/dev.db
+      - PAYMENT_GATEWAY=local-mock
     volumes:
-      - server_data:/app/prisma
+      - server_data:/app/data
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 10s
 
   client:
     build:
       context: ./client
       dockerfile: Dockerfile
       args:
-        - VITE_API_URL=http://localhost:3001/api
+        - VITE_API_URL=http://127.0.0.1:3001/api
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     depends_on:
-      - server
+      server:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:

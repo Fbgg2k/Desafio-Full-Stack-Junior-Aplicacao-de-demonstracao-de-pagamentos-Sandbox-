@@ -29,7 +29,7 @@ export default function App() {
           </div>
         </main>
         <footer className="app-footer">
-          PayFlow Demo — Ambiente de testes (Sandbox). Nenhuma transação financeira real é realizada.
+          PayFlow Demo — Demonstração local. Nenhuma transação financeira real é realizada.
         </footer>
       </div>
     </BrowserRouter>

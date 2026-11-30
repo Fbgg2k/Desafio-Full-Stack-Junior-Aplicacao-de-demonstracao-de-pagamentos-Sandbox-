@@ -1,14 +1,20 @@
-FROM node:20-alpine AS base
+FROM node:24-alpine AS base
 WORKDIR /app
+ENV DATABASE_URL=file:./dev.db
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npx prisma generate
 RUN npm run build
 
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
-ENV NODE_ENV=production
+RUN mkdir -p /app/data
+ENV NODE_ENV=production \
+    PORT=3001 \
+    HOST=0.0.0.0 \
+    PAYMENT_GATEWAY=local-mock \
+    DATABASE_URL=file:/app/data/dev.db
 COPY --from=base /app/package*.json ./
 COPY --from=base /app/node_modules ./node_modules
 COPY --from=base /app/dist ./dist

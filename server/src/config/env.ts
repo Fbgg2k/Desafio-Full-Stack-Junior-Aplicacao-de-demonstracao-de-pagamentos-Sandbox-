@@ -3,9 +3,10 @@ import { z } from "zod";
 
 const envSchema = z.object({
   PORT: z.coerce.number().default(3001),
+  HOST: z.string().default("127.0.0.1"),
   NODE_ENV: z.string().default("development"),
-  DATABASE_URL: z.string().min(1),
-  PAYMENT_GATEWAY: z.string().default("juntos-se-faz"),
+  DATABASE_URL: z.string().default("file:./dev.db"),
+  PAYMENT_GATEWAY: z.string().default("local-mock"),
   JUNTOS_SE_FAZ_BASE_URL: z.string().url().default("https://www.juntosefaz.com.br/gateway/api/v1"),
   JUNTOS_SE_FAZ_TOKEN: z.string().default(""),
   PAGSMILE_BASE_URL: z.string().url().default("https://gateway-test.pagsmile.com"),

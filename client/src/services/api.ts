@@ -1,4 +1,4 @@
-const API_URL = (import.meta.env.VITE_API_URL as string) || "http://localhost:3001/api";
+const API_URL = (import.meta.env.VITE_API_URL as string) || "http://127.0.0.1:3001/api";
 
 export interface Payment {
   id: string;

@@ -2,12 +2,18 @@
   "name": "payflow-demo",
   "version": "0.1.0",
   "private": true,
-  "description": "PayFlow Demo — Plataforma de demonstração de pagamentos (Sandbox)",
+  "description": "PayFlow Demo — Plataforma local de demonstração de pagamentos",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev": "concurrently --kill-others --names server,client \"npm run dev:server\" \"npm run dev:client\"",
     "dev:client": "npm --prefix client run dev",
     "dev:server": "npm --prefix server run dev",
     "build": "npm --prefix client run build && npm --prefix server run build",
     "test": "npm --prefix server run test && npm --prefix client run test"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
   }
 }

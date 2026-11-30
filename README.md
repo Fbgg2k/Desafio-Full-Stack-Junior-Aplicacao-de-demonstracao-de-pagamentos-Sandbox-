@@ -1,25 +1,25 @@
-# PayFlow Demo — Plataforma de demonstração de pagamentos (Sandbox)
+# PayFlow Demo — Plataforma de demonstração de pagamentos
 
-Aplicação Full Stack de demonstração de pagamentos integrada ao gateway **Pagsmile** em ambiente de **Sandbox**. Permite informar os dados de uma compra fictícia, solicitar a criação de um pagamento (Pix) e acompanhar o status da transação, com persistência local do histórico. O adaptador do gateway Juntos Se Faz também está disponível como alternativa (requer token de staging pago).
+Aplicação Full Stack para simular pagamentos e consultar o histórico local. Por padrão, usa um gateway mock: não exige credenciais, acesso a serviços externos nem movimenta dinheiro. Adaptadores para o Sandbox da **Pagsmile** e para o gateway **Juntos Se Faz** também estão disponíveis como opções.
 
-> ⚠️ Ambiente de testes: nenhuma transação financeira real é realizada. Todos os resultados são simulados pelo gateway.
+> ⚠️ Modo padrão: demonstração local. Nenhuma transação financeira real é realizada.
 
 ## 1. Objetivo da aplicação
 
-Demonstrar, de ponta a ponta, o fluxo de criação e consulta de pagamentos integrando uma API própria a um gateway externo em Sandbox, com validação de dados, persistência local, tratamento de erros e interface responsiva.
+Demonstrar, de ponta a ponta, o fluxo de criação e consulta de pagamentos com validação, persistência local, tratamento de erros e interface responsiva. A integração externa é opcional.
 
 ## 2. Funcionalidades implementadas
 
-- Página inicial com resumo e aviso de ambiente Sandbox.
+- Página inicial com resumo e aviso de demonstração local.
 - Formulário para iniciar uma transação (nome, e-mail, descrição, valor, método).
-- Criação de pagamento via API própria, que chama o gateway Sandbox.
+- Criação de pagamento via API própria, usando o mock local ou um gateway configurado.
 - Persistência local da solicitação e da resposta recebida.
 - Tela de detalhes com ID interno, ID externo, valor, método, status, data, QR Code PIX e resposta técnica.
 - Exibição visual do QR Code PIX (imagem base64 retornada pelo gateway) e código copiável.
 - Histórico de pagamentos ordenado do mais recente ao mais antigo.
 - Consulta/atualização de status via endpoint `refresh` (quando suportado).
 - Tratamento de erros e feedback visual (sucesso, pendente, recusado/falha, sem resultados, erro de conexão).
-- Aviso explícito de simulação quando o gateway retorna `simulated: true`.
+- Aviso explícito quando o resultado é simulado.
 
 ## 3. Tecnologias utilizadas
 
@@ -45,58 +45,46 @@ Demonstrar, de ponta a ponta, o fluxo de criação e consulta de pagamentos inte
                                       |
                                       +--> Validação (Zod)
                                       +--> Serviço de pagamentos
-                                      |        |
-                                      |        v
-                                      |   Adaptador Pagsmile (ou Juntos Se Faz)
-                                      |        |
-                                      |        v
-                                      |   Gateway Sandbox
+                                      |        +--> Mock local (padrão)
+                                      |        +--> Pagsmile Sandbox (opcional)
+                                      |        +--> Juntos Se Faz (opcional)
                                       |
                                       v
                               [ Prisma ORM -> SQLite ]
 ```
 
-- Chamadas ao gateway saem apenas do back-end; o token nunca vai ao navegador.
+- Chamadas a gateways externos saem apenas do back-end; credenciais não vão ao navegador.
 - O adaptador de gateway isola URL, autenticação, payloads e respostas.
-- O banco local é a fonte do histórico (o Sandbox não persiste recursos).
+- O banco SQLite local é a fonte do histórico.
 
 ## 5. Pré-requisitos
 
-- Node.js LTS (testado em v24)
-- npm
+- Node.js 24 e npm (versões verificadas também no CI)
 - Git
-- (Opcional) credenciais de produção do Pagsmile para uso real
+- (Opcional) credenciais próprias de Sandbox para testar a integração com a Pagsmile
 
 ## 6. Instalação e execução local
 
 ```bash
-# 1. Clonar o repositório
+# Clonar o repositório
 git clone https://github.com/Fbgg2k/Desafio-Full-Stack-Junior-Aplicacao-de-demonstracao-de-pagamentos-Sandbox-.git
 cd Desafio-Full-Stack-Junior-Aplicacao-de-demonstracao-de-pagamentos-Sandbox-
 
-# 2. Back-end
-cd server
-npm install
-cp .env.example .env
-# As credenciais de teste do Pagsmile já estão no .env.example (sandbox gratuito)
-npx prisma migrate dev --name init
-npm run dev
-# API em http://localhost:3001
+# Instalar as dependências travadas nos lockfiles
+npm ci
+npm ci --prefix server
+npm ci --prefix client
 
-# 3. Front-end (em outro terminal)
-cd ../client
-npm install
-cp .env.example .env
+# Gerar o cliente do Prisma e preparar o SQLite local
+npm run prisma:generate --prefix server
+npm run prisma:deploy --prefix server
+
+# Iniciar API e interface
 npm run dev
-# App em http://localhost:5173
 ```
 
-Atalhos a partir da raiz:
-
-```bash
-npm run dev:server
-npm run dev:client
-```
+O app fica em http://127.0.0.1:5173 e a API em http://127.0.0.1:3001. O modo padrão é `local-mock`; atualizar o status de um pagamento de teste o marca como aprovado, sem chamar um gateway externo.
+Não é necessário criar arquivos `.env` para executar o modo padrão.
 
 ### Execução com Docker (opcional)
 
@@ -104,40 +92,44 @@ npm run dev:client
 docker compose up --build
 ```
 
-- Front-end: http://localhost:8080
-- Back-end: http://localhost:3001
+- Front-end: http://127.0.0.1:8080
+- Back-end: http://127.0.0.1:3001
 
 ## 7. Variáveis de ambiente
 
-### `server/.env`
+O arquivo `server/.env.example` já seleciona o mock local:
 
 ```env
 PORT=3001
+HOST=127.0.0.1
 NODE_ENV=development
 DATABASE_URL="file:./dev.db"
-
-PAYMENT_GATEWAY=pagsmile
-PAGSMILE_BASE_URL=https://gateway-test.pagsmile.com
-PAGSMILE_APP_ID=16258292145316638
-PAGSMILE_SECURITY_KEY=Pagsmile_sk_d501d5dcd5298d97c06e3b28b069fcff7459f6673b21c11ea6743908396d9615
-
-# Opcional: Juntos Se Faz (requer token de staging pago; não recomendado)
-JUNTOS_SE_FAZ_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
-JUNTOS_SE_FAZ_TOKEN=
+PAYMENT_GATEWAY=local-mock
 ```
+
+Para usar o Sandbox Pagsmile, configure `PAYMENT_GATEWAY=pagsmile` e suas próprias credenciais localmente:
+
+```env
+PAGSMILE_BASE_URL=https://gateway-test.pagsmile.com
+PAGSMILE_APP_ID=
+PAGSMILE_SECURITY_KEY=
+PAGSMILE_NOTIFY_URL=http://localhost:3001/api/webhooks/pagsmile
+```
+
+Não coloque credenciais no repositório. O modo local não gera QR Code PIX.
 
 ### `client/.env`
 
 ```env
-VITE_API_URL=http://localhost:3001/api
+VITE_API_URL=http://127.0.0.1:3001/api
 ```
 
-O `server/.env.example` está versionado com as credenciais de teste públicas do sandbox do Pagsmile (sem taxa). Nunca versione `.env` com credenciais de produção, banco local ou `node_modules`.
+Os arquivos `.env` e bancos locais não devem ser commitados. Os exemplos versionados não contêm credenciais.
 
 ## 8. Gateway escolhido e ambiente
 
-- **Gateway:** Pagsmile
-- **Ambiente:** Sandbox (operações simuladas, sem transações reais)
+- **Padrão:** mock local (sem chamadas externas)
+- **Opcional:** Pagsmile Sandbox
 - **Base URL:** `https://gateway-test.pagsmile.com`
 - **Autenticação:** `Authorization: Basic Base64(app_id:security_key)`
 - **Método principal:** PIX (QR Code retornado pelo gateway)
@@ -154,11 +146,11 @@ Um adaptador alternativo para o gateway **Juntos Se Faz** está disponível (`Ju
 6. `GET /api/payments` e `GET /api/payments/:id` leem do banco local.
 7. `POST /api/payments/:id/refresh` consulta `POST /trade/query` no gateway (por `trade_no`) e atualiza o status local.
 
-A integração real foi validada com as credenciais de teste públicas do Pagsmile (sandbox gratuito). O QR Code retornado é exibido na resposta técnica da transação.
+A integração Pagsmile requer credenciais de Sandbox fornecidas pelo gateway. A execução padrão não depende delas.
 
 ## 9. Endpoints da API própria
 
-Base: `http://localhost:3001/api`
+Base: `http://127.0.0.1:3001/api`
 
 | Método | Rota | Descrição |
 |---|---|---|
@@ -186,8 +178,8 @@ Base: `http://localhost:3001/api`
 ```json
 {
   "id": "uuid-interno",
-  "gateway": "pagsmile",
-  "gatewayPaymentId": "2026112815200400073",
+  "gateway": "local-mock",
+  "gatewayPaymentId": "mock_uuid",
   "amount": 49.9,
   "currency": "BRL",
   "method": "pix",
@@ -223,18 +215,9 @@ Valores monetários são convertidos para centavos inteiros antes da persistênc
 
 ## 11. Como executar os testes
 
-### Back-end
-
 ```bash
-cd server
 npm test
-```
-
-### Front-end
-
-```bash
-cd client
-npm test
+npm run build
 ```
 
 ## 12. Screenshots da aplicação
@@ -253,8 +236,8 @@ npm test
 
 ## 13. Limitações conhecidas
 
-- As credenciais versionadas são as de teste públicas do sandbox do Pagsmile (sem taxa). Credenciais de produção devem ser configuradas localmente.
-- O Sandbox simula transações; o histórico é mantido no banco local.
+- A integração externa com Pagsmile requer credenciais próprias de Sandbox.
+- O mock local simula o fluxo; o histórico é mantido no banco local.
 - Sem autenticação de usuários (fora do escopo do MVP).
 - Webhook implementado (`POST /api/webhooks/pagsmile`) com validação de assinatura HMAC-SHA256 (Pagsmile-Signature).
 - Docker e Docker Compose disponíveis (diferencial implementado).
@@ -271,7 +254,7 @@ npm test
 - **Etapas de utilização:** planejamento da estrutura, geração de código inicial do back-end e front-end, revisão de integração com o gateway, configuração de testes e redação da documentação.
 - **Partes apoiadas:** estrutura de pastas, adaptadores dos gateways (Pagsmile e Juntos Se Faz), serviços, controllers, componentes React, testes automatizados e README.
 - **Finalidade:** acelerar a implementação mantendo organização e boas práticas, com foco no fluxo principal de pagamentos.
-- **Revisão e validação:** todo código gerado foi analisado, ajustado quando necessário, compilado (`tsc`) e validado por meio de execução local e testes automatizados (14 testes de API + 1 teste de componente). A integração real com o Pagsmile foi validada com as credenciais de teste públicas do sandbox (criação de pagamento PIX e consulta de status).
+- **Revisão e validação:** o projeto é compilado e validado com testes automatizados no CI para Linux, macOS e Windows.
 
 ## 16. Estrutura do repositório
 
@@ -280,7 +263,10 @@ payflow-demo/
 ├── client/          # Front-end React + Vite
 ├── server/          # Back-end Node/Express + Prisma
 ├── docs/            # Documentação adicional
+├── .github/         # CI em Linux, macOS e Windows
 ├── .gitignore
+├── .nvmrc
 ├── package.json
+├── package-lock.json
 └── README.md
 ```

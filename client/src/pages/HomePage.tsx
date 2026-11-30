@@ -5,10 +5,10 @@ export default function HomePage() {
     <div className="hero">
       <h1>PayFlow Demo</h1>
       <p>
-        Plataforma de demonstração de pagamentos integrada ao gateway Pagsmile em ambiente Sandbox. Crie pagamentos PIX e acompanhe o status em tempo real.
+        Simule pagamentos PIX e acompanhe o histórico localmente, sem configurar um gateway externo.
       </p>
       <div className="sandbox-banner">
-        ⚠️ Ambiente de testes — nenhuma transação financeira real é realizada.
+        ⚠️ Demonstração local — nenhuma transação financeira real é realizada.
       </div>
       <div className="action-cards">
         <Link to="/payments/new" style={{ textDecoration: "none" }}>

@@ -28,7 +28,7 @@ export default function NewPaymentPage() {
           <span className="detail-label">Valor</span>
           <span className="detail-value">{result.currency} {result.amount.toFixed(2)}</span>
         </div>
-        {result.simulated && <div className="alert alert-warning" style={{ marginTop: 12 }}>Resultado simulado (Sandbox).</div>}
+        {result.simulated && <div className="alert alert-warning" style={{ marginTop: 12 }}>Resultado simulado; nenhuma transação financeira real foi realizada.</div>}
         <QRCodeDisplay payment={result} />
         <details style={{ marginTop: 16 }}>
           <summary>Resposta técnica (JSON)</summary>
